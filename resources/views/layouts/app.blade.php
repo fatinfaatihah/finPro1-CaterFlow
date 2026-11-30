@@ -28,7 +28,6 @@
                 }
             }
         }
-
     </script>
 </head>
 
@@ -40,8 +39,8 @@
         <aside class="w-64 bg-brand-brown text-white fixed h-full left-0 top-0 z-30 p-6 flex flex-col justify-between">
             <div>
                 <!-- Logo -->
-                <a href="{{ route('landing') }}" class="text-2xl font-bold text-white flex items-center gap-3 mb-8">
-                    <img src="{{ asset('assets/img/logo.jpg')}}" alt="Logo CaterFlow"
+                <a href="{{ route('admin.dashboard') }}" class="text-2xl font-bold text-white flex items-center gap-3 mb-8">
+                    <img src="{{ asset('assets/img/logo.jpg') }}" alt="Logo CaterFlow"
                         class="h-10 w-10 rounded-full object-cover">
                     <span>CaterFlow</span>
                 </a>
@@ -58,48 +57,60 @@
                     </div>
                 </div>
 
-                <!-- Menu Navigasi (SAMA DENGAN SELURUH HALAMAN ADMIN) -->
+                @php
+                    $unreadInquiriesCount = \App\Models\Inquiry::whereNull('reply')->count();
+                @endphp
+
+                <!-- Menu Navigasi -->
                 <nav class="space-y-2">
-                    <!-- 1. Dashboard (Aktif) -->
+                    <!-- 1. Dashboard -->
                     <a href="{{ route('admin.dashboard') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-terracota text-white font-semibold text-xs transition-all shadow-sm">
-                        <i class="fa-solid fa-house w-4"></i> Dashboard
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all {{ request()->is('admin/dashboard') ? 'bg-brand-terracota text-white font-semibold shadow-sm' : 'text-brand-cream/80 hover:bg-white/10 hover:text-white' }}">
+                        <i class="fa-solid fa-house w-5"></i>
+                        <span>Dashboard</span>
                     </a>
 
                     <!-- 2. Daftar Pesanan -->
-                    <a href="admin-menu.html"
-                        class="flex items-center justify-between px-4 py-3 rounded-xl text-[#D4B9AC] hover:bg-brand-terracota/80 hover:text-white font-medium text-xs transition-all">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-box-archive w-4"></i> Daftar Pesanan
-                        </div>
+                    <a href="{{ route('admin.orders') }}"
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all {{ request()->is('admin/orders*') ? 'bg-brand-terracota text-white font-semibold shadow-sm' : 'text-brand-cream/80 hover:bg-white/10 hover:text-white' }}">
+                        <i class="fa-solid fa-inbox w-5"></i>
+                        <span>Daftar Pesanan</span>
                     </a>
 
                     <!-- 3. Kalender -->
-                    <a href="admin-calender.html"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#D4B9AC] hover:bg-brand-terracota/80 hover:text-white font-medium text-xs transition-all">
-                        <i class="fa-regular fa-calendar-days w-4"></i> Kalender
+                    <a href="{{ route('admin.calender') }}"
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all {{ request()->is('admin/calender') ? 'bg-brand-terracota text-white font-semibold shadow-sm' : 'text-brand-cream/80 hover:bg-white/10 hover:text-white' }}">
+                        <i class="fa-regular fa-calendar w-5"></i>
+                        <span>Kalender</span>
                     </a>
 
                     <!-- 4. Pencatatan Kas -->
-                    <a href="admin-cashflow.html"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#D4B9AC] hover:bg-brand-terracota/80 hover:text-white font-medium text-xs transition-all">
-                        <i class="fa-solid fa-receipt w-4"></i> Pencatatan Kas
+                    <a href="{{ route('admin.cashflow') }}"
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all {{ request()->is('admin/cashflow') ? 'bg-brand-terracota text-white font-semibold shadow-sm' : 'text-brand-cream/80 hover:bg-white/10 hover:text-white' }}">
+                        <i class="fa-solid fa-file-invoice-dollar w-5"></i>
+                        <span>Pencatatan Kas</span>
                     </a>
 
                     <!-- 5. Pertanyaan Masuk -->
-                    <a href="admin-inquiries.html"
-                        class="flex items-center justify-between px-4 py-3 rounded-xl text-[#D4B9AC] hover:bg-brand-terracota/80 hover:text-white font-medium text-xs transition-all">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-regular fa-envelope w-4"></i> Pertanyaan Masuk
-                        </div>
-                        <span
-                            class="bg-white text-brand-brown text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+                    <a href="{{ route('admin.inquiries') }}"
+                        class="flex items-center justify-between px-4 py-3 rounded-xl text-sm transition-all {{ request()->is('admin/inquiries*') ? 'bg-brand-terracota text-white font-semibold shadow-sm' : 'text-brand-cream/80 hover:bg-white/10 hover:text-white' }}">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-regular fa-envelope w-5"></i>
+                            <span>Pertanyaan Masuk</span>
+                        </span>
+
+                        @if($unreadInquiriesCount > 0)
+                            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-rose-500 text-white shadow-xs">
+                                {{ $unreadInquiriesCount }}
+                            </span>
+                        @endif
                     </a>
 
                     <!-- 6. Kelola Menu -->
-                    <a href="admin-menu.html"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#D4B9AC] hover:bg-brand-terracota/80 hover:text-white font-medium text-xs transition-all">
-                        <i class="fa-solid fa-bars-staggered w-4"></i> Kelola Menu
+                    <a href="{{ route('admin.menu') }}"
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all {{ request()->is('admin/menu*') ? 'bg-brand-terracota text-white font-semibold shadow-sm' : 'text-brand-cream/80 hover:bg-white/10 hover:text-white' }}">
+                        <i class="fa-solid fa-bars w-5"></i>
+                        <span>Kelola Menu</span>
                     </a>
                 </nav>
             </div>
@@ -113,7 +124,9 @@
                 </button>
             </form>
         </aside>
-        @yield ('content')
+
+        @yield('content')
     </div>
 </body>
+
 </html>

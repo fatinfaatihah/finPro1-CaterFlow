@@ -8,8 +8,8 @@ use Illuminate\Routing\Controller as BaseController;
 
 class Controller extends BaseController
 {
-    public function warga()
+    public function user()
     {
-        return view('warga.dashboard');
+        return view('user.dashboard');
     }
 }

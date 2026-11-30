@@ -28,7 +28,6 @@
                 }
             }
         }
-
     </script>
 </head>
 
@@ -37,7 +36,7 @@
     <!-- NAVBAR -->
     <header class="sticky top-0 z-50 bg-brand-cream/90 backdrop-blur-md border-b border-brand-creamDark">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="landingPage.html" class="text-2xl font-bold text-brand-brown flex items-center gap-2">
+            <a href="{{ route('landing') }}" class="text-2xl font-bold text-brand-brown flex items-center gap-2">
                 <img src="{{ asset('assets/img/logo.jpg') }}" alt="Logo CaterFlow"
                     class="h-20 w-15 rounded-full object-cover">
                 CaterFlow
@@ -61,10 +60,9 @@
                 </a>
                 @endguest
 
-
                 <!-- Tampil saat SUDAH login -->
                 @auth
-                <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('user.dashboard') }}"
+                <a href="{{ route('user.dashboard') }}"
                     class="px-5 py-2.5 text-sm font-semibold text-white bg-[#C07047] hover:bg-[#a65d39] rounded-lg transition-all shadow-md inline-block">
                     Dashboard
                 </a>
@@ -114,7 +112,7 @@
 
             <!-- Hero Image Wrapper -->
             <div class="relative">
-                <img src="assets/img/beranda.jpg" alt="Katering Spesial"
+                <img src="{{ asset('assets/img/beranda.jpg') }}" alt="Katering Spesial"
                     class="w-full h-[450px] object-cover rounded-3xl shadow-2xl border-4 border-white">
                 <div
                     class="absolute top-5 right-5 bg-white/90 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-semibold shadow-md flex items-center gap-2">
@@ -158,7 +156,7 @@
                             <span
                                 class="absolute top-3 left-3 bg-brand-terracota text-white text-[10px] font-bold px-2.5 py-1 rounded-md z-10">Nasi
                                 Box</span>
-                            <img src="assets/img/nasibox.jpg" alt="Nasi Box" class="w-full h-full object-cover">
+                            <img src="{{ asset('assets/img/nasibox.jpg') }}" alt="Nasi Box" class="w-full h-full object-cover">
                         </div>
                         <div class="p-5 pb-2">
                             <h3 class="font-bold text-brand-brown text-base mb-1">Nasi Box</h3>
@@ -187,7 +185,7 @@
                         <div class="relative h-48">
                             <span
                                 class="absolute top-3 left-3 bg-brand-terracota text-white text-[10px] font-bold px-2.5 py-1 rounded-md z-10">Prasmanan</span>
-                            <img src="assets/img/prasmanan1.jpg" alt="Aneka Makanan Prasmanan"
+                            <img src="{{ asset('assets/img/prasmanan1.jpg') }}" alt="Aneka Makanan Prasmanan"
                                 class="w-full h-full object-cover">
                         </div>
                         <div class="p-5 pb-2">
@@ -204,7 +202,7 @@
                             </div>
                             <a href="{{ route('login') }}"
                                 class="px-3 py-1.5 bg-brand-cream border border-brand-creamDark text-brand-brown text-xs font-semibold rounded-lg hover:bg-brand-terracota hover:text-white transition-colors flex items-center gap-1.5">
-                                Lihat Detail<i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                Lihat Detail <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </a>
                         </div>
                     </div>
@@ -218,7 +216,7 @@
                             <span
                                 class="absolute top-3 left-3 bg-brand-terracota text-white text-[10px] font-bold px-2.5 py-1 rounded-md z-10">Jajanan
                                 Pasar</span>
-                            <img src="assets/img/jajananpasar.jpg" alt="Jajanan Pasar"
+                            <img src="{{ asset('assets/img/jajananpasar.jpg') }}" alt="Jajanan Pasar"
                                 class="w-full h-full object-cover">
                         </div>
                         <div class="p-5 pb-2">
@@ -235,7 +233,7 @@
                             </div>
                             <a href="{{ route('login') }}"
                                 class="px-3 py-1.5 bg-brand-cream border border-brand-creamDark text-brand-brown text-xs font-semibold rounded-lg hover:bg-brand-terracota hover:text-white transition-colors flex items-center gap-1.5">
-                                Lihat Detail<i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                Lihat Detail <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </a>
                         </div>
                     </div>
@@ -248,7 +246,7 @@
                         <div class="relative h-48">
                             <span
                                 class="absolute top-3 left-3 bg-brand-terracota text-white text-[10px] font-bold px-2.5 py-1 rounded-md z-10">Dessert</span>
-                            <img src="assets/img/dessertpudding.jpg" alt="Dessert" class="w-full h-full object-cover">
+                            <img src="{{ asset('assets/img/dessertpudding.jpg') }}" alt="Dessert" class="w-full h-full object-cover">
                         </div>
                         <div class="p-5 pb-2">
                             <h3 class="font-bold text-brand-brown text-base mb-1">Dessert</h3>
@@ -264,7 +262,7 @@
                             </div>
                             <a href="{{ route('login') }}"
                                 class="px-3 py-1.5 bg-brand-cream border border-brand-creamDark text-brand-brown text-xs font-semibold rounded-lg hover:bg-brand-terracota hover:text-white transition-colors flex items-center gap-1.5">
-                                Lihat Detail<i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                Lihat Detail <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </a>
                         </div>
                     </div>
@@ -278,10 +276,6 @@
                 </a>
             </div>
         </div>
-    </section>
-
-    </div>
-    </div>
     </section>
 
     <!-- PAKET HARGA -->
@@ -582,7 +576,7 @@
     <footer class="bg-brand-dark text-brand-creamDark py-12">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
-                <a href="#" class="text-2xl font-bold text-white flex items-center gap-2 mb-4">
+                <a href="{{ route('landing') }}" class="text-2xl font-bold text-white flex items-center gap-2 mb-4">
                     <img src="{{ asset('assets/img/logo.jpg') }}" alt="Logo CaterFlow" class="w-15 h-20 rounded-full">
                     CaterFlow
                 </a>

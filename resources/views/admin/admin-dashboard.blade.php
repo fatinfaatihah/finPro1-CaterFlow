@@ -29,27 +29,26 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                 <div>
                     <h1 class="font-serif text-3xl text-brand-brown font-normal mb-1">Selamat Datang, Admin!</h1>
-                    <p class="text-brand-muted text-sm">Berikut adalah ringkasan performa katering CaterFlow hari ini.
-                    </p>
+                    <p class="text-brand-muted text-sm">Berikut adalah ringkasan performa katering CaterFlow hari ini.</p>
                 </div>
                 <div
                     class="bg-white border border-brand-creamDark px-4 py-2.5 rounded-xl text-xs text-brand-brown font-medium flex items-center gap-2.5 shadow-sm w-fit">
                     <i class="fa-regular fa-calendar text-brand-terracota"></i>
-                    <span>Kamis, 5 November 2026</span>
+                    <span>{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM YYYY') }}</span>
                 </div>
             </div>
 
             <!-- 4 STAT CARDS -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
 
-                <!-- Card 1 -->
+                <!-- Card 1: Total Pesanan -->
                 <div
                     class="bg-white p-6 rounded-2xl border border-brand-creamDark flex justify-between items-start shadow-sm hover:shadow-md transition-shadow">
                     <div>
                         <span class="text-xs text-brand-muted block mb-2">Total Pesanan</span>
-                        <div class="font-serif text-2xl font-bold text-brand-brown mb-1">128</div>
+                        <div class="font-serif text-2xl font-bold text-brand-brown mb-1">{{ $totalOrders }}</div>
                         <span class="text-xs text-emerald-600 font-semibold flex items-center gap-1">
-                            <i class="fa-solid fa-arrow-trend-up"></i> +12% minggu ini
+                            <i class="fa-solid fa-arrow-trend-up"></i> Terkini dari database
                         </span>
                     </div>
                     <div
@@ -58,14 +57,16 @@
                     </div>
                 </div>
 
-                <!-- Card 2 -->
+                <!-- Card 2: Pendapatan Bulan Ini -->
                 <div
                     class="bg-white p-6 rounded-2xl border border-brand-creamDark flex justify-between items-start shadow-sm hover:shadow-md transition-shadow">
                     <div>
                         <span class="text-xs text-brand-muted block mb-2">Pendapatan Bulan Ini</span>
-                        <div class="font-serif text-2xl font-bold text-brand-brown mb-1">Rp42.5M</div>
+                        <div class="font-serif text-2xl font-bold text-brand-brown mb-1">
+                            Rp{{ number_format($pendapatanBulanIni, 0, ',', '.') }}
+                        </div>
                         <span class="text-xs text-emerald-600 font-semibold flex items-center gap-1">
-                            <i class="fa-solid fa-arrow-trend-up"></i> +8% dari target
+                            <i class="fa-solid fa-arrow-trend-up"></i> Bulan {{ \Carbon\Carbon::now()->format('F Y') }}
                         </span>
                     </div>
                     <div
@@ -74,12 +75,12 @@
                     </div>
                 </div>
 
-                <!-- Card 3 -->
+                <!-- Card 3: Pesanan Pending -->
                 <div
                     class="bg-white p-6 rounded-2xl border border-brand-creamDark flex justify-between items-start shadow-sm hover:shadow-md transition-shadow">
                     <div>
                         <span class="text-xs text-brand-muted block mb-2">Pesanan Pending</span>
-                        <div class="font-serif text-2xl font-bold text-brand-brown mb-1">5</div>
+                        <div class="font-serif text-2xl font-bold text-brand-brown mb-1">{{ $pending }}</div>
                         <span class="text-xs text-amber-600 font-semibold">Perlu Konfirmasi DP</span>
                     </div>
                     <div
@@ -88,13 +89,13 @@
                     </div>
                 </div>
 
-                <!-- Card 4 -->
+                <!-- Card 4: Katering Selesai -->
                 <div
                     class="bg-white p-6 rounded-2xl border border-brand-creamDark flex justify-between items-start shadow-sm hover:shadow-md transition-shadow">
                     <div>
-                        <span class="text-xs text-brand-muted block mb-2">Katering Selesai</span>
-                        <div class="font-serif text-2xl font-bold text-brand-brown mb-1">114</div>
-                        <span class="text-xs text-brand-muted">Telah Terkirim</span>
+                        <span class="text-xs text-brand-muted block mb-2">Katering Selesai / Lunas</span>
+                        <div class="font-serif text-2xl font-bold text-brand-brown mb-1">{{ $selesai }}</div>
+                        <span class="text-xs text-brand-muted">Telah Diproses</span>
                     </div>
                     <div
                         class="w-11 h-11 rounded-xl bg-[#F4E4D7] text-brand-brown flex items-center justify-center text-lg">
@@ -111,84 +112,48 @@
                     <div class="flex items-center justify-between mb-6">
                         <div>
                             <h3 class="font-serif text-xl font-bold text-brand-brown">Jadwal Pengiriman Terdekat</h3>
-                            <p class="text-xs text-brand-muted">Pesanan yang harus disiapkan hari ini & besok</p>
+                            <p class="text-xs text-brand-muted">Pesanan yang harus disiapkan segera</p>
                         </div>
-                        <a href="#"
+                        <a href="{{ route('admin.orders') }}"
                             class="text-xs font-semibold text-brand-terracota hover:underline flex items-center gap-1">
                             Lihat Semua <i class="fa-solid fa-chevron-right text-[10px]"></i>
                         </a>
                     </div>
 
                     <div class="space-y-4">
-                        <!-- Item 1 -->
+                        @forelse($jadwalTerdekat as $upcoming)
                         <div
                             class="flex items-center justify-between p-4 rounded-xl border border-[#F0E2D8] bg-brand-cream/30 hover:bg-brand-cream transition-colors">
                             <div class="flex items-center gap-4">
                                 <div
                                     class="bg-brand-cream rounded-xl p-2.5 text-center min-w-[56px] border border-brand-creamDark">
-                                    <span class="text-lg font-bold text-brand-brown block leading-none">05</span>
+                                    <span class="text-lg font-bold text-brand-brown block leading-none">
+                                        {{ \Carbon\Carbon::parse($upcoming->event_date)->format('d') }}
+                                    </span>
                                     <span
-                                        class="text-[10px] font-bold text-brand-terracota uppercase tracking-wider">NOV</span>
+                                        class="text-[10px] font-bold text-brand-terracota uppercase tracking-wider">
+                                        {{ \Carbon\Carbon::parse($upcoming->event_date)->format('M') }}
+                                    </span>
                                 </div>
                                 <div>
-                                    <h4 class="text-sm font-bold text-brand-brown">Acara Syukuran PT Maju Bersama</h4>
-                                    <p class="text-xs text-brand-muted">150 Porsi Nasi Ayam Bakar • Gedung Palma Lt. 4
-                                    </p>
+                                    <h4 class="text-sm font-bold text-brand-brown">{{ $upcoming->customer_name }}</h4>
+                                    <p class="text-xs text-brand-muted">{{ $upcoming->order_items }} • {{ $upcoming->address }}</p>
                                 </div>
                             </div>
                             <div class="text-right">
-                                <span
-                                    class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 block mb-1">LUNAS</span>
-                                <span class="text-xs text-brand-muted font-medium">11:30 WIB</span>
+                                @if($upcoming->status == 'Lunas')
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 block mb-1">LUNAS</span>
+                                @elseif($upcoming->status == 'DP')
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 block mb-1">DP 50%</span>
+                                @else
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 block mb-1">PENDING</span>
+                                @endif
+                                <span class="text-xs text-brand-muted font-medium">{{ $upcoming->event_time }}</span>
                             </div>
                         </div>
-
-                        <!-- Item 2 -->
-                        <div
-                            class="flex items-center justify-between p-4 rounded-xl border border-[#F0E2D8] bg-brand-cream/30 hover:bg-brand-cream transition-colors">
-                            <div class="flex items-center gap-4">
-                                <div
-                                    class="bg-brand-cream rounded-xl p-2.5 text-center min-w-[56px] border border-brand-creamDark">
-                                    <span class="text-lg font-bold text-brand-brown block leading-none">06</span>
-                                    <span
-                                        class="text-[10px] font-bold text-brand-terracota uppercase tracking-wider">NOV</span>
-                                </div>
-                                <div>
-                                    <h4 class="text-sm font-bold text-brand-brown">Ulang Tahun Anisa</h4>
-                                    <p class="text-xs text-brand-muted">80 Porsi Rice Box Seafood • Jl. Angsana No. 12
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="text-right">
-                                <span
-                                    class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 block mb-1">DP
-                                    50%</span>
-                                <span class="text-xs text-brand-muted font-medium">16:00 WIB</span>
-                            </div>
-                        </div>
-
-                        <!-- Item 3 -->
-                        <div
-                            class="flex items-center justify-between p-4 rounded-xl border border-[#F0E2D8] bg-brand-cream/30 hover:bg-brand-cream transition-colors">
-                            <div class="flex items-center gap-4">
-                                <div
-                                    class="bg-brand-cream rounded-xl p-2.5 text-center min-w-[56px] border border-brand-creamDark">
-                                    <span class="text-lg font-bold text-brand-brown block leading-none">07</span>
-                                    <span
-                                        class="text-[10px] font-bold text-brand-terracota uppercase tracking-wider">NOV</span>
-                                </div>
-                                <div>
-                                    <h4 class="text-sm font-bold text-brand-brown">Seminar UMKM Jabodetabek</h4>
-                                    <p class="text-xs text-brand-muted">200 Porsi Buffet Prasmanan • Hall B Convention
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="text-right">
-                                <span
-                                    class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 block mb-1">PENDING</span>
-                                <span class="text-xs text-brand-muted font-medium">09:00 WIB</span>
-                            </div>
-                        </div>
+                        @empty
+                        <p class="text-xs text-brand-muted text-center py-6">Belum ada jadwal pengiriman terdekat.</p>
+                        @endforelse
                     </div>
                 </div>
 
@@ -200,7 +165,7 @@
                         <p class="text-xs text-brand-muted mb-6">Persentase alur transaksi aktif</p>
 
                         <div class="text-center py-4 my-2 border-y border-brand-creamDark">
-                            <span class="font-serif text-5xl font-bold text-brand-brown block">128</span>
+                            <span class="font-serif text-5xl font-bold text-brand-brown block">{{ $totalOrders }}</span>
                             <span class="text-xs text-brand-muted">Total Transaksi Masuk</span>
                         </div>
                     </div>
@@ -211,21 +176,21 @@
                                 <span class="w-3 h-3 rounded-full bg-amber-500"></span>
                                 <span class="text-brand-dark">Menunggu Konfirmasi</span>
                             </div>
-                            <span class="font-bold text-brand-brown">5 (4%)</span>
+                            <span class="font-bold text-brand-brown">{{ $pending }}</span>
                         </div>
                         <div class="flex items-center justify-between text-xs">
                             <div class="flex items-center gap-2">
                                 <span class="w-3 h-3 rounded-full bg-blue-500"></span>
                                 <span class="text-brand-dark">DP Terbayar</span>
                             </div>
-                            <span class="font-bold text-brand-brown">9 (7%)</span>
+                            <span class="font-bold text-brand-brown">{{ $danaPertama }}</span>
                         </div>
                         <div class="flex items-center justify-between text-xs">
                             <div class="flex items-center gap-2">
                                 <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
                                 <span class="text-brand-dark">Lunas & Diproses</span>
                             </div>
-                            <span class="font-bold text-brand-brown">114 (89%)</span>
+                            <span class="font-bold text-brand-brown">{{ $selesai }}</span>
                         </div>
                     </div>
                 </div>
