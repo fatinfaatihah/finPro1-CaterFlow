@@ -184,18 +184,28 @@
                     class="bg-white rounded-3xl border border-brand-creamDark p-6 sm:p-8 shadow-sm hidden">
                     <h2 class="font-serif text-2xl text-brand-brown mb-6">Pembayaran</h2>
 
-                    <!-- Box Rekening BCA -->
-                    <div class="bg-brand-brown text-white rounded-2xl p-6 mb-6">
-                        <span class="text-[10px] text-[#D4B9AC] block mb-3">Transfer ke rekening</span>
-                        <div class="flex items-center gap-4 mb-6">
-                            <div class="bg-white px-3 py-1.5 rounded-lg font-bold text-blue-900 text-sm tracking-wider">
-                                BCA
+                    <!-- Box Daftar Rekening Dinamis -->
+                    <div class="bg-brand-brown text-white rounded-2xl p-6 mb-6 space-y-4">
+                        <span class="text-[10px] text-[#D4B9AC] block">Transfer ke rekening</span>
+
+                        @forelse ($daftarRekening ?? [] as $rekening)
+                        <div class="flex items-center gap-4 pb-3 border-b border-white/10 last:border-b-0 last:pb-0">
+                            <div
+                                class="bg-white px-3 py-1.5 rounded-lg font-bold text-blue-900 text-sm tracking-wider shrink-0">
+                                {{ $rekening->nama_bank }}
                             </div>
                             <div>
-                                <div class="font-bold text-lg text-white tracking-wide">1280 8890 123</div>
-                                <span class="text-xs text-[#D4B9AC]">a.n. PT CaterFlow Indonesia</span>
+                                <div class="font-bold text-lg text-white tracking-wide">{{ $rekening->nomor_rekening }}
+                                </div>
+                                <span class="text-xs text-[#D4B9AC]">a.n. {{ $rekening->atas_nama }}</span>
                             </div>
                         </div>
+                        @empty
+                        <div class="text-xs text-[#D4B9AC]">
+                            Belum ada rekening pembayaran yang diatur admin.
+                        </div>
+                        @endforelse
+
                         <div class="border-t border-white/10 pt-4 flex items-center justify-between text-xs">
                             <span class="text-[#D4B9AC]">Total yang harus dibayar</span>
                             <span id="pay-total" class="font-bold text-white text-base">

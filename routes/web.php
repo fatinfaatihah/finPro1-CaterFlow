@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\CalendarController;
 use App\Http\Controllers\Admin\CashflowController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\RekeningPembayaranController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\InquiryController;
@@ -58,6 +59,12 @@ Route::middleware(['auth', 'isAdmin'])->prefix('admin')->group(function () {
     // Ekspor data menu ke excel atau pdf
     Route::get('/menu/export-excel', [MenuController::class, 'exportExcel'])->name('admin.menu.excel');
     Route::get('/menu/export-pdf', [MenuController::class, 'exportPdf'])->name('admin.menu.pdf');
+
+    // Kelola Rekening Pembayaran
+    Route::get('/rekening', [RekeningPembayaranController::class, 'tampil'])->name('admin.rekening');
+    Route::post('/rekening', [RekeningPembayaranController::class, 'simpan'])->name('admin.rekening.simpan');
+    Route::put('/rekening/{rekening}', [RekeningPembayaranController::class, 'ubah'])->name('admin.rekening.ubah');
+    Route::delete('/rekening/{rekening}', [RekeningPembayaranController::class, 'hapus'])->name('admin.rekening.hapus');
 });
 
 // 2. Dashboard Khusus User

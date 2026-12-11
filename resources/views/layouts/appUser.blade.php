@@ -69,7 +69,9 @@
 
                 <!-- Cart Icon -->
                 @php
-                $cartCount = count(session('cart', []));
+                $cartCount = auth()->check()
+                ? \App\Models\KeranjangUser::where('user_id', auth()->id())->count()
+                : count(session('cart', []));
                 @endphp
                 <a href="{{ route('cart.index') }}"
                     class="w-9 h-9 rounded-full bg-brand-cream border border-brand-creamDark flex items-center justify-center text-brand-brown hover:bg-brand-creamDark transition-colors relative">

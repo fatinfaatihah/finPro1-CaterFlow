@@ -112,6 +112,13 @@
                         <i class="fa-solid fa-bars w-5"></i>
                         <span>Kelola Menu</span>
                     </a>
+
+                    <!-- 7. Metode Pembayaran -->
+                    <a href="{{ route('admin.rekening') }}"
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all {{ request()->is('admin/rekening*') ? 'bg-brand-terracota text-white font-semibold shadow-sm' : 'text-brand-cream/80 hover:bg-white/10 hover:text-white' }}">
+                        <i class="fa-solid fa-building-columns w-5"></i>
+                        <span>Metode Pembayaran</span>
+                    </a>
                 </nav>
             </div>
 

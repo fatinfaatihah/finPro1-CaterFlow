@@ -2,25 +2,55 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KeranjangUser;
 use App\Models\Menu;
 use App\Models\Order;
+use App\Models\RekeningPembayaran;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class CartController extends Controller
 {
-    public function index()
+    private function sinkronKeranjang(): array
     {
-        $cart = session()->get('cart', []);
-
-        if (!is_array($cart)) {
-            $cart = [];
-        } else {
-            $cart = array_filter($cart, fn($item) => is_array($item) && isset($item['price'], $item['quantity']));
+        $userId = Auth::id();
+        if (!$userId) {
+            return session()->get('cart', []);
         }
+
+        $itemsDb = KeranjangUser::with('menu')
+            ->where('user_id', $userId)
+            ->get();
+
+        $cart = [];
+        foreach ($itemsDb as $itemDb) {
+            if (!$itemDb->menu) {
+                continue;
+            }
+
+            $minPortion = max(1, (int) ($itemDb->menu->min_portion ?? 1));
+            $qty = max($minPortion, (int) $itemDb->jumlah);
+
+            $cart[$itemDb->menu->id] = [
+                'name'        => $itemDb->menu->name,
+                'price'       => $itemDb->menu->price,
+                'image'       => $itemDb->menu->image ?? 'assets/img/nasibox.jpg',
+                'quantity'    => $qty,
+                'min_portion' => $minPortion,
+            ];
+        }
+
         session()->put('cart', $cart);
 
-        return view('user.user-checkout', compact('cart'));
+        return $cart;
+    }
+
+    public function index()
+    {
+        $cart = $this->sinkronKeranjang();
+        $daftarRekening = RekeningPembayaran::where('aktif', true)->latest()->get();
+
+        return view('user.user-checkout', compact('cart', 'daftarRekening'));
     }
 
     public function add(Request $request, int $id)
@@ -35,29 +65,23 @@ class CartController extends Controller
             return response()->json(['success' => false, 'message' => 'Maaf, menu ini sedang habis'], 400);
         }
 
-        $cart = session()->get('cart', []);
-
-        if (!is_array($cart)) {
-            $cart = [];
-        } else {
-            $cart = array_filter($cart, fn($item) => is_array($item));
-        }
-
         $minPortion = max(1, (int) ($menu->min_portion ?? 1));
+        $itemDb = KeranjangUser::where('user_id', Auth::id())
+            ->where('menu_id', $id)
+            ->first();
 
-        if (isset($cart[$id])) {
-            $cart[$id]['quantity'] = (int) $cart[$id]['quantity'] + 1;
+        if ($itemDb) {
+            $itemDb->jumlah = max($minPortion, (int) $itemDb->jumlah + 1);
+            $itemDb->save();
         } else {
-            $cart[$id] = [
-                'name'        => $menu->name,
-                'price'       => $menu->price,
-                'image'       => $menu->image ?? 'assets/img/nasibox.jpg',
-                'quantity'    => $minPortion,
-                'min_portion' => $minPortion,
-            ];
+            KeranjangUser::create([
+                'user_id' => Auth::id(),
+                'menu_id' => $id,
+                'jumlah'  => $minPortion,
+            ]);
         }
 
-        session()->put('cart', $cart);
+        $cart = $this->sinkronKeranjang();
 
         return response()->json([
             'success'     => true,
@@ -69,12 +93,14 @@ class CartController extends Controller
     public function remove(Request $request)
     {
         $id = $request->id;
-        $cart = session()->get('cart', []);
 
-        if ($id && isset($cart[$id])) {
-            unset($cart[$id]);
-            session()->put('cart', $cart);
+        if ($id) {
+            KeranjangUser::where('user_id', Auth::id())
+                ->where('menu_id', $id)
+                ->delete();
         }
+
+        $cart = $this->sinkronKeranjang();
 
         return response()->json([
             'success'     => true,
@@ -84,7 +110,7 @@ class CartController extends Controller
 
     public function checkout(Request $request)
     {
-        $cart = session()->get('cart', []);
+        $cart = $this->sinkronKeranjang();
 
         if (empty($cart)) {
             return redirect()->route('user.dashboard')->with('error', 'Keranjang masih kosong.');
@@ -133,6 +159,7 @@ class CartController extends Controller
             'payment_proof' => $proofPath,
         ]);
 
+        KeranjangUser::where('user_id', Auth::id())->delete();
         session()->forget('cart');
 
         return redirect()->route('user.orders')->with('success', 'Pesanan berhasil dikirim! Menunggu verifikasi admin.');
