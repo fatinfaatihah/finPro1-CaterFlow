@@ -30,8 +30,9 @@ class AdminController extends Controller
         // 5. Status Breakdown untuk Persentase
         $danaPertama = Order::where('status', 'DP')->count();
 
-        // 6. Jadwal Pengiriman Terdekat (diurutkan berdasarkan tanggal acara terdekat)
-        $jadwalTerdekat = Order::orderBy('event_date', 'asc')
+        // 6. Jadwal Pengiriman Terdekat (Kecualikan yang statusnya sudah Selesai)
+        $jadwalTerdekat = Order::where('status', '!=', 'Selesai')
+            ->orderBy('event_date', 'asc')
             ->limit(3)
             ->get();
 

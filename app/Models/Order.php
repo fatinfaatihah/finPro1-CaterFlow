@@ -17,9 +17,9 @@ class Order extends Model
     'total_price',
     'shipping_cost',
     'status',
+    'rejection_reason',
     'payment_proof',
-   ];
-
+];
    public function inquiries()
    {
     return $this->hasMany(Inquiry::class)->orderBy('id', 'asc');

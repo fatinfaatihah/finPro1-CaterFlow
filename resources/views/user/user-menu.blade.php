@@ -20,20 +20,26 @@
 
             <!-- Judul Kalkulator -->
             <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-white/10 pb-4 lg:pb-0 lg:pr-6">
-                <h3 class="font-serif text-xl font-bold mb-1">Kalkulator Budget</h3>
-                <p class="text-xs text-[#D4B9AC]">Otomatis menyaring menu yang sesuai</p>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <h3 class="font-serif text-xl font-bold">Kalkulator Budget</h3>
+                    <button type="button" onclick="resetCalculator()"
+                        class="px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-left text-[10px]"></i> Reset
+                    </button>
+                </div>
+                <p class="text-xs text-[#D4B9AC]">Isi budget atau porsi untuk menyaring menu</p>
 
                 <!-- Slider Harga Kiri -->
                 <div class="mt-4">
                     <div class="flex justify-between text-[10px] text-[#A88B7D] mb-1 font-semibold">
                         <span>Kisaran Harga per Porsi</span>
-                        <span id="range-max-label">Maks. Rp60.000</span>
+                        <span id="range-max-label">Semua Harga</span>
                     </div>
-                    <input type="range" id="price-range" min="10000" max="100000" step="5000" value="60000"
+                    <input type="range" id="price-range" min="0" max="100000" step="5000" value="0"
                         oninput="calculateBudgetFromSlider()"
                         class="w-full accent-brand-terracota cursor-pointer h-1.5 bg-white/20 rounded-lg">
                     <div class="flex justify-between text-[9px] text-[#A88B7D] mt-1">
-                        <span>Rp10rb</span>
+                        <span>Rp0</span>
                         <span>Rp100rb</span>
                     </div>
                 </div>
@@ -48,7 +54,7 @@
                     <div class="relative">
                         <span
                             class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-brand-brown">Rp</span>
-                        <input type="number" id="input-budget" value="3000000" oninput="calculateBudget()"
+                        <input type="number" id="input-budget" min="0" value="0" oninput="calculateBudget()"
                             class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white text-brand-brown font-bold text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracota">
                     </div>
                 </div>
@@ -56,14 +62,14 @@
                 <!-- Jumlah Porsi -->
                 <div>
                     <label class="block text-[11px] font-semibold text-[#D4B9AC] mb-1.5">Jumlah porsi</label>
-                    <input type="number" id="input-portion" value="80" oninput="calculateBudget()"
+                    <input type="number" id="input-portion" min="0" value="0" oninput="calculateBudget()"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-white text-brand-brown font-bold text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracota">
                 </div>
 
                 <!-- Hasil Maksimal per Porsi -->
                 <div class="bg-brand-terracota/90 rounded-2xl p-3 px-4 border border-white/20 text-center sm:text-left">
                     <span class="text-[10px] text-white/80 block">Maksimal / porsi</span>
-                    <div id="max-per-portion" class="font-serif text-xl font-bold text-white">Rp37.500</div>
+                    <div id="max-per-portion" class="font-serif text-xl font-bold text-white">Rp0</div>
                 </div>
 
             </div>
@@ -137,7 +143,7 @@
                     </div>
 
                     @if($menu->status == 'Tersedia')
-                    <button type="button" onclick="addToCart({{ $menu->id }})"
+                    <button type="button" data-menu-id="{{ $menu->id }}" onclick="addToCart(this.dataset.menuId)"
                         class="px-4 py-2 bg-brand-terracota hover:bg-[#a65d39] text-white text-xs font-semibold rounded-xl transition active:scale-95">
                         Tambah ke Keranjang
                     </button>

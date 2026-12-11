@@ -28,8 +28,8 @@
             <span class="text-[10px] font-bold tracking-widest text-brand-terracota uppercase block mb-1">MANAJEMEN
                 PRODUK</span>
             <h1 class="font-serif text-3xl md:text-4xl text-brand-brown font-normal mb-1">Kelola Menu</h1>
-            <p class="text-brand-muted text-xs md:text-sm">Kelola menu, harga, serta ketersediaan produk
-                catering Anda.</p>
+            <p class="text-brand-muted text-xs md:text-sm">Kelola menu, harga, serta ketersediaan produk catering Anda.
+            </p>
         </div>
 
         <div>
@@ -74,7 +74,6 @@
                     class="w-full px-3 py-2 rounded-xl border border-brand-creamDark text-xs bg-white focus:outline-none focus:border-brand-terracota">
                     <option value="nasi-box">Nasi Box</option>
                     <option value="prasmanan">Prasmanan</option>
-                    <option value="tumpeng">Tumpeng</option>
                     <option value="snack-box">Snack Box</option>
                     <option value="dessert">Dessert</option>
                 </select>
@@ -117,6 +116,85 @@
     </div>
     @endif
 
+    <!-- FORM EDIT PRODUK -->
+    @if(request('action') === 'edit' && request('id'))
+    @php
+    $editMenu = \App\Models\Menu::find(request('id'));
+    @endphp
+
+    @if($editMenu)
+    <div class="bg-white rounded-2xl border border-brand-creamDark p-6 shadow-sm mb-6">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-brand-creamDark/60">
+            <h3 class="font-serif text-xl font-medium text-brand-brown">Edit Produk: {{ $editMenu->name }}</h3>
+            <a href="{{ route('admin.menu') }}" class="text-xs font-semibold text-brand-muted hover:text-brand-brown">
+                Batal
+            </a>
+        </div>
+
+        <form action="{{ route('admin.menu.update', $editMenu->id) }}" method="POST" enctype="multipart/form-data"
+            class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            @csrf
+            @method('PUT')
+
+            <div class="md:col-span-4">
+                <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Nama Menu</label>
+                <input type="text" name="name" value="{{ old('name', $editMenu->name) }}" required
+                    class="w-full px-4 py-2 rounded-xl border border-brand-creamDark text-xs focus:outline-none focus:border-brand-terracota">
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Kategori</label>
+                <select name="category" required
+                    class="w-full px-3 py-2 rounded-xl border border-brand-creamDark text-xs bg-white focus:outline-none focus:border-brand-terracota">
+                    <option value="nasi-box" {{ $editMenu->category === 'nasi-box' ? 'selected' : '' }}>Nasi Box
+                    </option>
+                    <option value="prasmanan" {{ $editMenu->category === 'prasmanan' ? 'selected' : '' }}>Prasmanan
+                    </option>
+                    <option value="snack-box" {{ $editMenu->category === 'snack-box' ? 'selected' : '' }}>Snack Box
+                    </option>
+                    <option value="dessert" {{ $editMenu->category === 'dessert' ? 'selected' : '' }}>Dessert</option>
+                </select>
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Harga (Rp)</label>
+                <input type="number" name="price" min="1" value="{{ old('price', $editMenu->price) }}" required
+                    class="w-full px-3.5 py-2 rounded-xl border border-brand-creamDark text-xs focus:outline-none focus:border-brand-terracota">
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Min. Porsi</label>
+                <input type="number" name="min_portion" min="1" value="{{ old('min_portion', $editMenu->min_portion) }}"
+                    required
+                    class="w-full px-3.5 py-2 rounded-xl border border-brand-creamDark text-xs focus:outline-none focus:border-brand-terracota">
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Status</label>
+                <select name="status" required
+                    class="w-full px-3 py-2 rounded-xl border border-brand-creamDark text-xs bg-white focus:outline-none focus:border-brand-terracota">
+                    <option value="Tersedia" {{ $editMenu->status === 'Tersedia' ? 'selected' : '' }}>Tersedia</option>
+                    <option value="Habis" {{ $editMenu->status === 'Habis' ? 'selected' : '' }}>Habis</option>
+                </select>
+            </div>
+
+            <div class="md:col-span-10">
+                <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Ganti Foto (Opsional)</label>
+                <input type="file" name="image" accept="image/*"
+                    class="w-full px-3.5 py-1.5 rounded-xl border border-brand-creamDark text-xs bg-white focus:outline-none focus:border-brand-terracota">
+            </div>
+
+            <div class="md:col-span-2">
+                <button type="submit"
+                    class="w-full py-2 bg-brand-terracota hover:bg-[#A85E38] text-white rounded-xl text-xs font-semibold shadow-sm transition-colors">
+                    Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </div>
+    @endif
+    @endif
+
     <!-- FILTER & SEARCH BAR -->
     <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
         <form action="{{ route('admin.menu') }}" method="GET"
@@ -135,7 +213,6 @@
                     <option value="">Semua Kategori</option>
                     <option value="nasi-box" {{ $category === 'nasi-box' ? 'selected' : '' }}>Nasi Box</option>
                     <option value="prasmanan" {{ $category === 'prasmanan' ? 'selected' : '' }}>Prasmanan</option>
-                    <option value="tumpeng" {{ $category === 'tumpeng' ? 'selected' : '' }}>Tumpeng</option>
                     <option value="snack-box" {{ $category === 'snack-box' ? 'selected' : '' }}>Snack Box</option>
                     <option value="dessert" {{ $category === 'dessert' ? 'selected' : '' }}>Dessert</option>
                 </select>
@@ -154,14 +231,15 @@
 
         <!-- Export Buttons -->
         <div class="flex items-center gap-2 w-full md:w-auto justify-end">
-            <button
+            <a href="{{ route('admin.menu.excel') }}" target="_blank"
                 class="px-3.5 py-2 bg-white border border-brand-creamDark text-brand-brown hover:bg-brand-cream rounded-xl text-xs font-medium flex items-center gap-1.5 shadow-sm transition-colors">
                 <i class="fa-solid fa-download text-[10px]"></i> Excel / CSV
-            </button>
-            <button
+            </a>
+
+            <a href="{{ route('admin.menu.pdf') }}" target="_blank"
                 class="px-3.5 py-2 bg-white border border-brand-creamDark text-brand-brown hover:bg-brand-cream rounded-xl text-xs font-medium flex items-center gap-1.5 shadow-sm transition-colors">
                 <i class="fa-solid fa-download text-[10px]"></i> PDF
-            </button>
+            </a>
         </div>
     </div>
 
@@ -227,12 +305,24 @@
                         </td>
                         <td class="py-3.5 px-6 text-center">
                             <div class="flex items-center justify-center gap-1.5">
-                                <button
-                                    class="w-7 h-7 rounded-lg border border-brand-creamDark text-gray-600 hover:bg-brand-cream transition-colors"><i
-                                        class="fa-regular fa-pen-to-square text-[11px]"></i></button>
-                                <button
-                                    class="w-7 h-7 rounded-lg border border-brand-creamDark text-rose-500 hover:bg-rose-50 transition-colors"><i
-                                        class="fa-regular fa-trash-can text-[11px]"></i></button>
+                                <!-- Tombol Edit -->
+                                <a href="{{ route('admin.menu', ['action' => 'edit', 'id' => $menu->id]) }}"
+                                    class="w-7 h-7 rounded-lg border border-brand-creamDark text-gray-600 hover:bg-brand-cream transition-colors flex items-center justify-center"
+                                    title="Edit Menu">
+                                    <i class="fa-regular fa-pen-to-square text-[11px]"></i>
+                                </a>
+
+                                <!-- Tombol Hapus -->
+                                <form action="{{ route('admin.menu.delete', $menu->id) }}" method="POST"
+                                    onsubmit="return confirm('Yakin ingin menghapus menu ini?');" class="inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                        class="w-7 h-7 rounded-lg border border-brand-creamDark text-rose-500 hover:bg-rose-50 transition-colors flex items-center justify-center"
+                                        title="Hapus Menu">
+                                        <i class="fa-regular fa-trash-can text-[11px]"></i>
+                                    </button>
+                                </form>
                             </div>
                         </td>
                     </tr>

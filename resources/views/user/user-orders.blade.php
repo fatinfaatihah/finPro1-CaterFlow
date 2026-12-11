@@ -19,7 +19,8 @@
 
     <!-- NOTIFIKASI SUKSES -->
     @if(session('success'))
-    <div class="mb-6 px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+    <div
+        class="mb-6 px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
         {{ session('success') }}
     </div>
     @endif
@@ -43,9 +44,10 @@
                 <select name="menu_id" required
                     class="w-full px-3.5 py-2 rounded-xl border border-brand-creamDark text-xs bg-white focus:outline-none focus:border-brand-terracota">
                     @foreach($menus as $menu)
-                        <option value="{{ $menu->id }}">
-                            {{ $menu->name }} - Rp{{ number_format($menu->price, 0, ',', '.') }}/porsi (Min. {{ $menu->min_portion }} porsi)
-                        </option>
+                    <option value="{{ $menu->id }}">
+                        {{ $menu->name }} - Rp{{ number_format($menu->price, 0, ',', '.') }}/porsi (Min.
+                        {{ $menu->min_portion }} porsi)
+                    </option>
                     @endforeach
                 </select>
             </div>
@@ -58,7 +60,7 @@
 
             <div class="md:col-span-3">
                 <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Tanggal Acara</label>
-                <input type="date" name="event_date" required
+                <input type="date" name="event_date" min="{{ date('Y-m-d') }}" required
                     class="w-full px-3.5 py-2 rounded-xl border border-brand-creamDark text-xs focus:outline-none focus:border-brand-terracota">
             </div>
 
@@ -75,7 +77,8 @@
             </div>
 
             <div class="md:col-span-4">
-                <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Upload Bukti Bayar (Opsional)</label>
+                <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Upload Bukti Bayar
+                    (Opsional)</label>
                 <input type="file" name="payment_proof" accept=".jpg,.jpeg,.png,.pdf"
                     class="w-full px-3 py-1.5 rounded-xl border border-brand-creamDark text-xs bg-white focus:outline-none focus:border-brand-terracota">
             </div>
@@ -104,13 +107,15 @@
                 </div>
 
                 @if($order->status == 'Pending')
-                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#FDF3E7] text-[#D9822B]">Pending</span>
+                <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#FDF3E7] text-[#D9822B]">Pending</span>
                 @elseif($order->status == 'DP')
-                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#EBF3FA] text-[#2980B9]">DP</span>
+                <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#EBF3FA] text-[#2980B9]">DP</span>
                 @elseif($order->status == 'Lunas')
-                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#EAFAF1] text-[#27AE60]">Lunas</span>
+                <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#EAFAF1] text-[#27AE60]">Lunas</span>
+                @elseif($order->status == 'Ditolak')
+                <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700">Ditolak</span>
                 @else
-                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600">Selesai</span>
+                <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600">Selesai</span>
                 @endif
             </div>
 
@@ -157,19 +162,31 @@
                 </div>
             </div>
 
+            <!-- ALASAN PENOLAKAN ADMIN (JIKA STATUS DITOLAK) -->
+            @if($order->status == 'Ditolak' && $order->rejection_reason)
+            <div class="mb-5 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-800">
+                <span class="font-bold block text-[11px] uppercase tracking-wider text-rose-700 mb-1">
+                    Alasan Pesanan Ditolak
+                </span>
+                <p class="font-medium">{{ $order->rejection_reason }}</p>
+            </div>
+            @endif
+
             <!-- RIWAYAT TANYA JAWAB & BALASAN ADMIN -->
             @if($order->inquiries->count() > 0)
             <div class="mt-4 pt-4 border-t border-brand-creamDark/60 space-y-3">
                 @foreach($order->inquiries as $inq)
                 <div class="bg-[#FAF6F0] rounded-2xl p-4 border border-brand-creamDark/70 text-xs space-y-2.5">
                     <div>
-                        <span class="text-[10px] font-bold text-brand-muted uppercase">Pertanyaan Anda • {{ $inq->created_at->diffForHumans() }}</span>
+                        <span class="text-[10px] font-bold text-brand-muted uppercase">Pertanyaan Anda •
+                            {{ $inq->created_at->diffForHumans() }}</span>
                         <p class="text-brand-brown font-medium mt-0.5">{{ $inq->question }}</p>
                     </div>
 
                     @if($inq->reply)
                     <div class="bg-white rounded-xl p-3 border-l-4 border-brand-terracota shadow-xs">
-                        <span class="text-[10px] font-bold text-brand-terracota uppercase block">Balasan Admin CaterFlow</span>
+                        <span class="text-[10px] font-bold text-brand-terracota uppercase block">Balasan Admin
+                            CaterFlow</span>
                         <p class="text-brand-dark mt-0.5">{{ $inq->reply }}</p>
                     </div>
                     @else
@@ -182,19 +199,55 @@
             </div>
             @endif
 
-            <!-- FORM TULIS PERTANYAAN (TERSEMBUNYI SAMPAI TOMBOL DIKLIK) -->
+            <!-- FORM TULIS PERTANYAAN -->
             <div id="inquire-box-{{ $order->id }}" class="hidden mt-4 pt-4 border-t border-brand-creamDark/60">
-                <form action="{{ route('user.orders.inquire', $order->id) }}" method="POST" class="flex flex-col sm:flex-row gap-3">
+                <form action="{{ route('user.orders.inquire', $order->id) }}" method="POST"
+                    class="flex flex-col sm:flex-row gap-3">
                     @csrf
                     <textarea name="question" rows="2" required
-                        placeholder="Tulis pertanyaan Anda terkait pesanan {{ $order->order_code }} (contoh: apakah pesanan sudah diproses?)"
+                        placeholder="Tulis pertanyaan Anda terkait pesanan {{ $order->order_code }}..."
                         class="flex-1 p-3 rounded-2xl border border-brand-creamDark text-xs bg-white focus:outline-none focus:border-brand-terracota resize-none"></textarea>
                     <div class="flex sm:flex-col gap-2 justify-end">
                         <button type="submit"
                             class="px-5 py-2.5 bg-brand-terracota hover:bg-[#A85E38] text-white font-semibold text-xs rounded-xl shadow-sm transition-colors">
                             Kirim Pertanyaan
                         </button>
-                        <button type="button" onclick="document.getElementById('inquire-box-{{ $order->id }}').classList.add('hidden')"
+                        <button type="button"
+                            onclick="document.getElementById('inquire-box-{{ $order->id }}').classList.add('hidden')"
+                            class="px-4 py-2 bg-brand-cream text-brand-muted hover:text-brand-brown text-xs font-semibold rounded-xl">
+                            Batal
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- FORM BERI RATING & ULASAN -->
+            <div id="review-box-{{ $order->id }}" class="hidden mt-4 pt-4 border-t border-brand-creamDark/60">
+                <form action="{{ route('user.orders.review', $order->id) }}" method="POST" class="space-y-3">
+                    @csrf
+                    <div>
+                        <label class="block text-[11px] font-bold text-brand-brown mb-1">Pilih Rating Bintang</label>
+                        <select name="rating"
+                            class="w-full sm:w-1/3 p-2.5 rounded-xl border border-brand-creamDark text-xs bg-white focus:outline-none focus:border-brand-terracota">
+                            <option value="5">★★★★★ (Sangat Puas)</option>
+                            <option value="4">★★★★☆ (Puas)</option>
+                            <option value="3">★★★☆☆ (Cukup)</option>
+                            <option value="2">★★☆☆☆ (Kurang)</option>
+                            <option value="1">★☆☆☆☆ (Buruk)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <textarea name="comment" rows="2" required
+                            placeholder="Tulis ulasan atau testimoni Anda mengenai layanan katering kami..."
+                            class="w-full p-3 rounded-2xl border border-brand-creamDark text-xs bg-white focus:outline-none focus:border-brand-terracota resize-none"></textarea>
+                    </div>
+                    <div class="flex justify-end gap-2">
+                        <button type="submit"
+                            class="px-5 py-2.5 bg-brand-terracota hover:bg-[#A85E38] text-white font-semibold text-xs rounded-xl shadow-sm transition-colors">
+                            Kirim Ulasan
+                        </button>
+                        <button type="button"
+                            onclick="document.getElementById('review-box-{{ $order->id }}').classList.add('hidden')"
                             class="px-4 py-2 bg-brand-cream text-brand-muted hover:text-brand-brown text-xs font-semibold rounded-xl">
                             Batal
                         </button>
@@ -203,9 +256,10 @@
             </div>
 
             <!-- Row 3: Action Button Kanan -->
-            <div class="flex justify-end pt-4">
-                @if($order->status == 'Selesai')
-                <button
+            <div class="flex justify-end pt-4 gap-2">
+                @if($order->status == 'Selesai' || $order->status == 'Lunas')
+                <button type="button"
+                    onclick="document.getElementById('review-box-{{ $order->id }}').classList.toggle('hidden')"
                     class="px-5 py-2.5 bg-white border border-brand-creamDark hover:border-amber-400 text-brand-brown rounded-2xl text-xs font-semibold transition-all flex items-center gap-2 shadow-sm">
                     Beri Rating & Ulasan
                     <span class="text-amber-400 tracking-tighter text-xs">★★★★★</span>
@@ -221,7 +275,8 @@
         </div>
         @empty
         <div class="bg-white rounded-3xl border border-brand-creamDark p-10 text-center shadow-sm">
-            <p class="text-xs text-brand-muted">Anda belum memiliki riwayat pesanan. Klik <strong>+ Buat Pesanan Baru</strong> di atas untuk mulai memesan.</p>
+            <p class="text-xs text-brand-muted">Anda belum memiliki riwayat pesanan. Klik <strong>+ Buat Pesanan
+                    Baru</strong> di atas untuk mulai memesan.</p>
         </div>
         @endforelse
 

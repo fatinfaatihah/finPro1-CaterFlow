@@ -46,10 +46,18 @@
             </a>
 
             <!-- Navigasi Tengah -->
+            @php
+            $isOrdersPage = request()->routeIs('user.orders*') || request()->is('user/orders*');
+            @endphp
             <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
-                <a href="{{ route('user.dashboard') }}" class="text-brand-brown border-b-2 border-brand-brown pb-1">Beranda Menu</a>
-                <a href="{{ route('user.orders') }}" class="text-brand-muted hover:text-brand-brown transition-colors">Riwayat
-                    Pesanan</a>
+                <a href="{{ route('user.dashboard') }}"
+                    class="pb-1 transition-colors {{ !$isOrdersPage ? 'text-brand-brown border-b-2 border-brand-brown' : 'text-brand-muted hover:text-brand-brown' }}">
+                    Beranda Menu
+                </a>
+                <a href="{{ route('user.orders') }}"
+                    class="pb-1 transition-colors {{ $isOrdersPage ? 'text-brand-brown border-b-2 border-brand-brown' : 'text-brand-muted hover:text-brand-brown' }}">
+                    Riwayat Pesanan
+                </a>
             </nav>
 
             <!-- Aksi Kanan -->
@@ -60,9 +68,9 @@
                 </a>
 
                 <!-- Cart Icon -->
-                 @php
-                    $cartCount = count(session('cart', []));
-                 @endphp
+                @php
+                $cartCount = count(session('cart', []));
+                @endphp
                 <a href="{{ route('cart.index') }}"
                     class="w-9 h-9 rounded-full bg-brand-cream border border-brand-creamDark flex items-center justify-center text-brand-brown hover:bg-brand-creamDark transition-colors relative">
                     <i class="fa-solid fa-cart-shopping text-xs"></i>
@@ -71,11 +79,17 @@
                 </a>
 
                 <!-- Profile Avatar -->
-                <div
-                    class="w-9 h-9 rounded-full bg-brand-brown text-white flex items-center justify-center font-bold text-xs">
-                    AP
+                @php
+                $namaUser = auth()->user()->name ?? 'User';
+                $kata = explode(' ', trim($namaUser));
+                $inisial = count($kata) >= 2
+                ? strtoupper(substr($kata[0], 0, 1) . substr($kata[1], 0, 1))
+                : strtoupper(substr($namaUser, 0, 1));
+                @endphp
+                <div title="{{ $namaUser }}"
+                    class="w-9 h-9 rounded-full bg-brand-brown text-white flex items-center justify-center font-bold text-xs shrink-0">
+                    {{ $inisial }}
                 </div>
-
 
                 <!-- Logout Button -->
                 <form method="POST" action="{{ route('logout') }}" class="inline">
@@ -89,7 +103,9 @@
             </div>
         </div>
     </header>
+
     @yield('content')
+
     <!-- FOOTER -->
     <footer class="bg-brand-brown text-white py-8 border-t border-white/10">
         <div
@@ -100,12 +116,12 @@
                 <span class="font-bold text-white">CaterFlow</span> © 2026. All rights reserved.
             </div>
             <div class="flex gap-6">
-                <a href="landingPage.html" class="hover:text-white transition-colors">Beranda</a>
+                <a href="{{ route('landing') }}" class="hover:text-white transition-colors">Beranda</a>
                 <a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
                 <a href="#" class="hover:text-white transition-colors">Bantuan</a>
             </div>
         </div>
     </footer>
+</body>
 
-
-
+</html>

@@ -43,14 +43,17 @@ class CartController extends Controller
             $cart = array_filter($cart, fn($item) => is_array($item));
         }
 
+        $minPortion = max(1, (int) ($menu->min_portion ?? 1));
+
         if (isset($cart[$id])) {
-            $cart[$id]['quantity'] += 1;
+            $cart[$id]['quantity'] = (int) $cart[$id]['quantity'] + 1;
         } else {
             $cart[$id] = [
-                'name'     => $menu->name,
-                'price'    => $menu->price,
-                'image'    => $menu->image ?? 'assets/img/nasibox.jpg',
-                'quantity' => $menu->min_portion ?? 1,
+                'name'        => $menu->name,
+                'price'       => $menu->price,
+                'image'       => $menu->image ?? 'assets/img/nasibox.jpg',
+                'quantity'    => $minPortion,
+                'min_portion' => $minPortion,
             ];
         }
 
@@ -91,7 +94,7 @@ class CartController extends Controller
             'customer_name' => 'required|string|max:255',
             'phone'         => 'required|string|max:30',
             'address'       => 'required|string|max:500',
-            'event_date'    => 'required|date',
+            'event_date'    => 'required|date|after_or_equal:today',
             'event_time'    => 'required|string|max:50',
             'notes'         => 'nullable|string|max:500',
             'payment_proof' => 'required|file|mimes:jpg,jpeg,png,pdf|max:5120',
@@ -102,16 +105,19 @@ class CartController extends Controller
         $totalPrice = 0;
 
         foreach ($cart as $id => $item) {
+            $minPortion = max(1, (int) ($item['min_portion'] ?? 1));
             $qty = isset($validated['quantities'][$id]) ? (int) $validated['quantities'][$id] : (int) $item['quantity'];
-            if ($qty < 1) {
-                $qty = 1;
+
+            if ($qty < $minPortion) {
+                $qty = $minPortion;
             }
+
             $totalPrice += $item['price'] * $qty;
             $itemsList[] = $item['name'] . ' - ' . $qty . ' porsi';
         }
 
         $proofPath = 'storage/' . $request->file('payment_proof')->store('payment-proofs', 'public');
-        $nextNumber = 1000 + Order::count() + 1;
+        $nextNumber = (int) (Order::max('id') ?? 0) + 1001;
 
         Order::create([
             'user_id'       => Auth::id(),

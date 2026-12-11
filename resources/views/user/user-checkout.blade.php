@@ -50,7 +50,7 @@
     <div class="mb-6 px-4 py-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
         <ul class="list-disc list-inside space-y-1">
             @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
+            <li>{{ $error }}</li>
             @endforeach
         </ul>
     </div>
@@ -71,7 +71,8 @@
             <div class="lg:col-span-8">
 
                 <!-- ================= TAHAP 1: KERANJANG ================= -->
-                <div id="step-1-content" class="bg-white rounded-3xl border border-brand-creamDark p-6 shadow-sm space-y-4">
+                <div id="step-1-content"
+                    class="bg-white rounded-3xl border border-brand-creamDark p-6 shadow-sm space-y-4">
                     @forelse($cart as $id => $item)
                     @php
                     $subtotalItem = $item['price'] * $item['quantity'];
@@ -81,7 +82,8 @@
                     <div class="cart-item-row flex flex-col sm:flex-row items-center justify-between gap-4 py-3 border-b border-brand-creamDark/60 last:border-b-0"
                         data-id="{{ $id }}" data-price="{{ $item['price'] }}" data-min="{{ $item['quantity'] }}">
 
-                        <input type="hidden" name="quantities[{{ $id }}]" class="qty-input" value="{{ $item['quantity'] }}">
+                        <input type="hidden" name="quantities[{{ $id }}]" class="qty-input"
+                            value="{{ $item['quantity'] }}">
 
                         <!-- Info Menu -->
                         <div class="flex items-center gap-4 w-full sm:w-auto">
@@ -158,7 +160,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-semibold text-brand-brown mb-1.5">Tanggal acara</label>
-                                <input type="date" name="event_date" required
+                                <input type="date" name="event_date" id="event_date" min="{{ date('Y-m-d') }}" required
                                     class="w-full px-4 py-3 rounded-xl border border-brand-creamDark text-xs bg-white text-brand-dark focus:outline-none focus:border-brand-terracota transition-colors">
                             </div>
                             <div>
@@ -170,7 +172,8 @@
 
                         <div>
                             <label class="block text-xs font-semibold text-brand-brown mb-1.5">Catatan</label>
-                            <textarea name="notes" rows="3" placeholder="Contoh: tanpa sambal, letakkan di meja penerima..."
+                            <textarea name="notes" rows="3"
+                                placeholder="Contoh: tanpa sambal, letakkan di meja penerima..."
                                 class="w-full px-4 py-3 rounded-xl border border-brand-creamDark text-xs bg-white focus:outline-none focus:border-brand-terracota transition-colors resize-none"></textarea>
                         </div>
                     </div>
@@ -204,11 +207,12 @@
                     <!-- Upload Bukti Pembayaran -->
                     <div onclick="document.getElementById('payment-proof').click()"
                         class="border-2 border-dashed border-brand-creamDark rounded-2xl p-8 text-center bg-brand-cream/30 hover:bg-brand-cream/60 transition-colors cursor-pointer">
-                        <input type="file" id="payment-proof" name="payment_proof" accept=".jpg,.jpeg,.png,.pdf" required
-                            class="hidden" onchange="handleFileUpload(this)">
+                        <input type="file" id="payment-proof" name="payment_proof" accept=".jpg,.jpeg,.png,.pdf"
+                            required class="hidden" onchange="handleFileUpload(this)">
                         <i id="upload-icon"
                             class="fa-solid fa-arrow-up-from-bracket text-brand-terracota text-2xl mb-2"></i>
-                        <h4 id="upload-title" class="text-xs font-bold text-brand-terracota mb-1">Unggah bukti pembayaran
+                        <h4 id="upload-title" class="text-xs font-bold text-brand-terracota mb-1">Unggah bukti
+                            pembayaran
                         </h4>
                         <p id="upload-subtitle" class="text-[10px] text-brand-muted">JPG, PNG, atau PDF · maks. 5 MB</p>
                     </div>
@@ -286,9 +290,7 @@
     </div>
 </div>
 
-<div id="checkout-config"
-     data-remove-url="{{ route('cart.remove') }}"
-     data-orders-url="{{ url('/user/orders') }}">
+<div id="checkout-config" data-remove-url="{{ route('cart.remove') }}" data-orders-url="{{ url('/user/orders') }}">
 </div>
 <script src="{{ asset('assets/js/user-checkout.js') }}"></script>
 <script>
@@ -300,5 +302,6 @@
             qtyInput.value = qtySpan.textContent.trim();
         }
     }
+
 </script>
 @endsection

@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>CaterFlow - Katering Spesial</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -28,6 +29,7 @@
                 }
             }
         }
+
     </script>
 </head>
 
@@ -44,11 +46,10 @@
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
                 <a href="#home" class="hover:text-brand-terracota transition-colors">Home</a>
                 <a href="#menu" class="hover:text-brand-terracota transition-colors">Menu</a>
-                <a href="#paket" class="hover:text-brand-terracota transition-colors">Paket Usaha</a>
+                <a href="#carakerja" class="hover:text-brand-terracota transition-colors">Cara Kerja</a>
                 <a href="#testimoni" class="hover:text-brand-terracota transition-colors">Testimoni</a>
             </nav>
             <div class="flex items-center gap-3">
-                <!-- Tampil saat BELUM login -->
                 @guest
                 <a href="{{ route('login') }}"
                     class="px-5 py-2.5 text-sm font-semibold text-brand-terracota border border-brand-terracota rounded-lg hover:bg-brand-terracota hover:text-white transition-all">
@@ -60,7 +61,6 @@
                 </a>
                 @endguest
 
-                <!-- Tampil saat SUDAH login -->
                 @auth
                 <a href="{{ route('user.dashboard') }}"
                     class="px-5 py-2.5 text-sm font-semibold text-white bg-[#C07047] hover:bg-[#a65d39] rounded-lg transition-all shadow-md inline-block">
@@ -85,7 +85,7 @@
                     cara pemesanan terstruktur.
                 </p>
                 <div class="flex flex-wrap items-center gap-4 mb-10">
-                    <a href="#menu"
+                    <a href="{{ route('login') }}"
                         class="px-6 py-3.5 bg-brand-terracota text-white rounded-lg font-semibold text-sm hover:bg-[#A85E38] transition-all shadow-lg flex items-center gap-2">
                         Pesan Sekarang <i class="fa-solid fa-arrow-right"></i>
                     </a>
@@ -156,7 +156,8 @@
                             <span
                                 class="absolute top-3 left-3 bg-brand-terracota text-white text-[10px] font-bold px-2.5 py-1 rounded-md z-10">Nasi
                                 Box</span>
-                            <img src="{{ asset('assets/img/nasibox.jpg') }}" alt="Nasi Box" class="w-full h-full object-cover">
+                            <img src="{{ asset('assets/img/nasiBox2.jpg') }}" alt="Nasi Box"
+                                class="w-full h-full object-cover">
                         </div>
                         <div class="p-5 pb-2">
                             <h3 class="font-bold text-brand-brown text-base mb-1">Nasi Box</h3>
@@ -185,7 +186,7 @@
                         <div class="relative h-48">
                             <span
                                 class="absolute top-3 left-3 bg-brand-terracota text-white text-[10px] font-bold px-2.5 py-1 rounded-md z-10">Prasmanan</span>
-                            <img src="{{ asset('assets/img/prasmanan1.jpg') }}" alt="Aneka Makanan Prasmanan"
+                            <img src="{{ asset('assets/img/prasmanan.jpg') }}" alt="Aneka Makanan Prasmanan"
                                 class="w-full h-full object-cover">
                         </div>
                         <div class="p-5 pb-2">
@@ -197,7 +198,7 @@
                     <div class="p-5 pt-0">
                         <div class="flex items-center justify-between border-t border-brand-cream/60 pt-3">
                             <div>
-                                <span class="text-base font-bold text-brand-terracota">Rp70.000</span>
+                                <span class="text-base font-bold text-brand-terracota">Rp50.000</span>
                                 <small class="text-[10px] text-brand-muted">/porsi</small>
                             </div>
                             <a href="{{ route('login') }}"
@@ -246,7 +247,8 @@
                         <div class="relative h-48">
                             <span
                                 class="absolute top-3 left-3 bg-brand-terracota text-white text-[10px] font-bold px-2.5 py-1 rounded-md z-10">Dessert</span>
-                            <img src="{{ asset('assets/img/dessertpudding.jpg') }}" alt="Dessert" class="w-full h-full object-cover">
+                            <img src="{{ asset('assets/img/dessertpudding.jpg') }}" alt="Dessert"
+                                class="w-full h-full object-cover">
                         </div>
                         <div class="p-5 pb-2">
                             <h3 class="font-bold text-brand-brown text-base mb-1">Dessert</h3>
@@ -278,142 +280,59 @@
         </div>
     </section>
 
-    <!-- PAKET HARGA -->
-    <section id="paket" class="py-20 bg-brand-brown text-white">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-xl mx-auto mb-14">
-                <span class="text-xs font-bold tracking-widest text-brand-creamDark uppercase block mb-2">PILIHAN
-                    ANGGARAN</span>
-                <h2 class="font-serif text-3xl md:text-4xl mb-3">Paket untuk Setiap Momen</h2>
-                <p class="text-brand-creamDark text-sm">Pilih paket yang sesuai dengan jumlah porsi dan kebutuhan acara
-                    Anda.</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Paket Hemat -->
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-8 flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-serif text-2xl font-bold mb-1">Hemat</h3>
-                        <p class="text-xs text-brand-creamDark mb-6">Untuk Acara Kecil</p>
-                        <div class="text-3xl font-bold mb-6">Rp22.000 <span
-                                class="text-xs font-normal text-brand-creamDark">/porsi</span></div>
-                        <ul class="space-y-3 text-sm text-brand-cream mb-8">
-                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-terracota"></i> 1
-                                Menu Utama</li>
-                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-terracota"></i> 2
-                                Makanan Pendamping</li>
-                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-terracota"></i>
-                                Air Mineral</li>
-                        </ul>
-                    </div>
-                    <button
-                        class="w-full py-3 border border-white/30 rounded-lg font-semibold text-sm hover:bg-white hover:text-brand-brown transition-all">Pilih
-                        Paket</button>
-                </div>
-
-                <!-- Paket Favorit -->
-                <div
-                    class="bg-white/10 border-2 border-brand-terracota rounded-2xl p-8 flex flex-col justify-between relative shadow-2xl">
-                    <span
-                        class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-terracota text-white text-xs font-bold px-4 py-1 rounded-full">PALING
-                        POPULER</span>
-                    <div>
-                        <h3 class="font-serif text-2xl font-bold mb-1">Favorit</h3>
-                        <p class="text-xs text-brand-creamDark mb-6">Acara Syukuran & Kantor</p>
-                        <div class="text-3xl font-bold mb-6">Rp35.000 <span
-                                class="text-xs font-normal text-brand-creamDark">/porsi</span></div>
-                        <ul class="space-y-3 text-sm text-brand-cream mb-8">
-                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-terracota"></i> 2
-                                Menu Utama Pilihan</li>
-                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-terracota"></i> 3
-                                Makanan Pendamping</li>
-                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-terracota"></i>
-                                Buah & Air Mineral</li>
-                        </ul>
-                    </div>
-                    <button
-                        class="w-full py-3 bg-brand-terracota text-white rounded-lg font-semibold text-sm hover:bg-[#A85E38] transition-all">Pilih
-                        Paket</button>
-                </div>
-
-                <!-- Paket Premium -->
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-8 flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-serif text-2xl font-bold mb-1">Premium</h3>
-                        <p class="text-xs text-brand-creamDark mb-6">Pernikahan & Event Besar</p>
-                        <div class="text-3xl font-bold mb-6">Rp58.000 <span
-                                class="text-xs font-normal text-brand-creamDark">/porsi</span></div>
-                        <ul class="space-y-3 text-sm text-brand-cream mb-8">
-                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-terracota"></i> 3
-                                Menu Utama Prasmanan</li>
-                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-terracota"></i>
-                                Dessert & Es Buah</li>
-                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-terracota"></i>
-                                Gratis Layanan Pramusaji</li>
-                        </ul>
-                    </div>
-                    <button
-                        class="w-full py-3 border border-white/30 rounded-lg font-semibold text-sm hover:bg-white hover:text-brand-brown transition-all">Pilih
-                        Paket</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- CARA KERJA -->
-    <section id="cara-kerja" class="py-20">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-xl mx-auto mb-16">
-                <span class="text-xs font-bold tracking-widest text-brand-terracota uppercase block mb-2">LANGKAH
-                    MUDAH</span>
-                <h2 class="font-serif text-3xl md:text-4xl text-brand-brown mb-2">Cara Kerja Pemesanan</h2>
-                <p class="text-brand-muted text-sm">Proses simpel dan transparan dari awal memilih hingga hidangan siap
-                    disajikan.</p>
+    <section id="carakerja" class="py-16 px-6 bg-brand-brown w-full my-12 text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-widest text-[#EBD8C9] uppercase block mb-2">LANGKAH MUDAH</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-white font-normal mb-3">Cara Kerja Pemesanan</h2>
+                <p class="text-[#EBD8C9] text-xs md:text-sm">Proses simpel dan transparan dari awal memilih hingga
+                    hidangan siap disajikan.</p>
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div class="text-center">
                     <div
-                        class="w-16 h-16 rounded-full bg-[#F4E4D7] text-brand-terracota text-2xl flex items-center justify-center mx-auto mb-4 relative">
+                        class="w-16 h-16 rounded-full bg-white/10 text-white text-2xl flex items-center justify-center mx-auto mb-4 relative border border-white/20">
                         <i class="fa-solid fa-utensils"></i>
                         <span
-                            class="absolute top-0 right-0 w-6 h-6 rounded-full bg-brand-terracota text-white text-xs font-bold flex items-center justify-center">1</span>
+                            class="absolute top-0 right-0 w-6 h-6 rounded-full bg-brand-terracota text-white text-xs font-bold flex items-center justify-center shadow-md">1</span>
                     </div>
-                    <h3 class="font-bold text-brand-brown text-lg mb-2">Pilih Menu</h3>
-                    <p class="text-xs text-brand-muted">Tentukan varian menu atau paket yang sesuai acara.</p>
+                    <h3 class="font-bold text-white text-lg mb-2">Pilih Menu</h3>
+                    <p class="text-xs text-[#EBD8C9]">Tentukan varian menu atau paket yang sesuai acara.</p>
                 </div>
 
                 <div class="text-center">
                     <div
-                        class="w-16 h-16 rounded-full bg-[#F4E4D7] text-brand-terracota text-2xl flex items-center justify-center mx-auto mb-4 relative">
+                        class="w-16 h-16 rounded-full bg-white/10 text-white text-2xl flex items-center justify-center mx-auto mb-4 relative border border-white/20">
                         <i class="fa-solid fa-calculator"></i>
                         <span
-                            class="absolute top-0 right-0 w-6 h-6 rounded-full bg-brand-terracota text-white text-xs font-bold flex items-center justify-center">2</span>
+                            class="absolute top-0 right-0 w-6 h-6 rounded-full bg-brand-terracota text-white text-xs font-bold flex items-center justify-center shadow-md">2</span>
                     </div>
-                    <h3 class="font-bold text-brand-brown text-lg mb-2">Hitung Budget</h3>
-                    <p class="text-xs text-brand-muted">Gunakan kalkulator budget untuk menentukan porsi.</p>
+                    <h3 class="font-bold text-white text-lg mb-2">Hitung Budget</h3>
+                    <p class="text-xs text-[#EBD8C9]">Gunakan kalkulator budget untuk menentukan porsi.</p>
                 </div>
 
                 <div class="text-center">
                     <div
-                        class="w-16 h-16 rounded-full bg-[#F4E4D7] text-brand-terracota text-2xl flex items-center justify-center mx-auto mb-4 relative">
+                        class="w-16 h-16 rounded-full bg-white/10 text-white text-2xl flex items-center justify-center mx-auto mb-4 relative border border-white/20">
                         <i class="fa-solid fa-credit-card"></i>
                         <span
-                            class="absolute top-0 right-0 w-6 h-6 rounded-full bg-brand-terracota text-white text-xs font-bold flex items-center justify-center">3</span>
+                            class="absolute top-0 right-0 w-6 h-6 rounded-full bg-brand-terracota text-white text-xs font-bold flex items-center justify-center shadow-md">3</span>
                     </div>
-                    <h3 class="font-bold text-brand-brown text-lg mb-2">Bayar / DP</h3>
-                    <p class="text-xs text-brand-muted">Lakukan pembayaran DP dan upload bukti bayar.</p>
+                    <h3 class="font-bold text-white text-lg mb-2">Bayar / DP</h3>
+                    <p class="text-xs text-[#EBD8C9]">Lakukan pembayaran DP dan upload bukti bayar.</p>
                 </div>
 
                 <div class="text-center">
                     <div
-                        class="w-16 h-16 rounded-full bg-[#F4E4D7] text-brand-terracota text-2xl flex items-center justify-center mx-auto mb-4 relative">
+                        class="w-16 h-16 rounded-full bg-white/10 text-white text-2xl flex items-center justify-center mx-auto mb-4 relative border border-white/20">
                         <i class="fa-solid fa-truck-fast"></i>
                         <span
-                            class="absolute top-0 right-0 w-6 h-6 rounded-full bg-brand-terracota text-white text-xs font-bold flex items-center justify-center">4</span>
+                            class="absolute top-0 right-0 w-6 h-6 rounded-full bg-brand-terracota text-white text-xs font-bold flex items-center justify-center shadow-md">4</span>
                     </div>
-                    <h3 class="font-bold text-brand-brown text-lg mb-2">Pesanan Terkirim!</h3>
-                    <p class="text-xs text-brand-muted">Makanan hangat dikirim tepat waktu ke lokasi Anda.</p>
+                    <h3 class="font-bold text-white text-lg mb-2">Pesanan Terkirim!</h3>
+                    <p class="text-xs text-[#EBD8C9]">Makanan hangat dikirim tepat waktu ke lokasi Anda.</p>
                 </div>
             </div>
         </div>
@@ -426,57 +345,39 @@
                 MEREKA</span>
             <h2 class="font-serif text-3xl md:text-4xl text-brand-brown mb-10">Apa Kata Mereka?</h2>
 
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="bg-brand-cream p-6 rounded-2xl border border-brand-creamDark">
-                    <div class="text-amber-500 mb-3 text-sm">★★★★★</div>
-                    <p class="text-xs md:text-sm text-brand-dark italic mb-6">"Rasanya lezat dan porsinya pas banget
-                        buat acara kantor kami. Tetap hangat saat sampai, recommended!"</p>
-                    <div class="flex items-center gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                @forelse($reviews as $rev)
+                <div
+                    class="bg-white p-6 rounded-3xl border border-brand-creamDark shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-amber-400 text-xs mb-3 flex gap-0.5">
+                            @for($i = 1; $i <= $rev->rating; $i++) ★ @endfor
+                        </div>
+                        <p class="text-xs text-brand-dark italic mb-4">"{{ $rev->comment }}"</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-brand-creamDark/60">
                         <div
-                            class="w-10 h-10 rounded-full bg-brand-terracota text-white font-bold flex items-center justify-center text-sm">
-                            S</div>
+                            class="w-9 h-9 rounded-full bg-brand-terracota text-white flex items-center justify-center font-bold text-xs shrink-0">
+                            {{ strtoupper(substr($rev->user->name, 0, 1)) }}
+                        </div>
                         <div>
-                            <h4 class="text-xs font-bold text-brand-brown">Siti Rahma</h4>
-                            <small class="text-[11px] text-brand-muted">Jakarta Selatan</small>
+                            <h4 class="text-xs font-bold text-brand-brown">{{ $rev->user->name }}</h4>
+                            <small class="text-[10px] text-brand-muted">Pelanggan CaterFlow</small>
                         </div>
                     </div>
                 </div>
-
-                <div class="bg-brand-cream p-6 rounded-2xl border border-brand-creamDark">
-                    <div class="text-amber-500 mb-3 text-sm">★★★★★</div>
-                    <p class="text-xs md:text-sm text-brand-dark italic mb-6">"Pelayanan ramah dan tepat waktu. Pilihan
-                        menu lengkap, tamu acara syukuran saya sangat menikmati."</p>
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 rounded-full bg-brand-terracota text-white font-bold flex items-center justify-center text-sm">
-                            B</div>
-                        <div>
-                            <h4 class="text-xs font-bold text-brand-brown">Budi Utomo</h4>
-                            <small class="text-[11px] text-brand-muted">Bekasi</small>
-                        </div>
-                    </div>
+                @empty
+                <div class="col-span-3 bg-white p-10 rounded-3xl border border-brand-creamDark text-center shadow-sm">
+                    <p class="text-xs text-brand-muted">Belum ada ulasan dari pelanggan saat ini. Ulasan akan otomatis
+                        muncul di sini setelah pesanan selesai dan pelanggan memberikan rating.</p>
                 </div>
-
-                <div class="bg-brand-cream p-6 rounded-2xl border border-brand-creamDark">
-                    <div class="text-amber-500 mb-3 text-sm">★★★★★</div>
-                    <p class="text-xs md:text-sm text-brand-dark italic mb-6">"Fitur AI asistennya sangat membantu
-                        merekomendasikan menu sesuai budget saya yang terbatas."</p>
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 rounded-full bg-brand-terracota text-white font-bold flex items-center justify-center text-sm">
-                            R</div>
-                        <div>
-                            <h4 class="text-xs font-bold text-brand-brown">Rini Pertiwi</h4>
-                            <small class="text-[11px] text-brand-muted">Depok</small>
-                        </div>
-                    </div>
-                </div>
+                @endforelse
             </div>
         </div>
     </section>
 
-    <!-- AI ASSISTANT SECTION -->
-    <section class="py-20 bg-[#3A1C0E] text-white">
+    <!-- AI ASSISTANT SECTION (Tampilan Preview Saja) -->
+    <section id="catera-ai" class="py-20 bg-[#3A1C0E] text-white">
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
 
             <!-- SISI KIRI (Teks & Tombol Coba AI) -->
@@ -503,14 +404,15 @@
                     </li>
                 </ul>
 
-                <a href=""
+                <button type="button" onclick="openCateraPopup()"
                     class="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-[#3A1C0E] rounded-xl font-semibold text-sm hover:bg-[#FAF4EE] transition-all shadow-md">
                     Coba AI Asisten <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
-                </a>
+                </button>
             </div>
 
-            <!-- SISI KANAN (Mockup Chat Widget) -->
-            <div class="bg-white rounded-3xl overflow-hidden shadow-2xl text-[#2D1A10]">
+            <!-- SISI KANAN (Preview Mockup Chat Widget - Non-interaktif, membuka popup saat diklik) -->
+            <div onclick="openCateraPopup()" role="button" tabindex="0"
+                class="bg-white rounded-3xl overflow-hidden shadow-2xl text-[#2D1A10] cursor-pointer hover:ring-2 hover:ring-[#E6AA8E] transition-all">
                 <!-- Header Chat -->
                 <div class="bg-[#FAF4EE] px-6 py-4 flex items-center gap-3 border-b border-[#E8D9CD]">
                     <div class="w-10 h-10 rounded-xl bg-[#C07047] text-white flex items-center justify-center">
@@ -524,7 +426,7 @@
                     </div>
                 </div>
 
-                <!-- Bubble Pesan Chat -->
+                <!-- Bubble Pesan Chat Preview -->
                 <div class="p-6 bg-white flex flex-col gap-4 min-h-[300px]">
                     <div
                         class="bg-[#FAF4EE] p-4 rounded-2xl text-xs max-w-[85%] self-start leading-relaxed text-[#4A3A30]">
@@ -541,36 +443,92 @@
                         Dengan budget Rp37.500/porsi, saya rekomendasikan <strong>Nasi Box Nusantara</strong>. Sudah
                         termasuk buah dan air mineral.
 
-                        <div class="flex gap-2 mt-3">
-                            <button
+                        <div class="flex gap-2 mt-3" onclick="event.stopPropagation()">
+                            <a href="#menu"
                                 class="px-3 py-1.5 rounded-full border border-[#C07047] text-[#C07047] text-[11px] font-medium hover:bg-[#C07047] hover:text-white transition-colors">Lihat
-                                menu</button>
-                            <button
+                                menu</a>
+                            <button type="button"
+                                onclick="openCateraPopup('Tolong hitung ulang rekomendasi menu untuk 80 tamu dengan budget Rp3 juta')"
                                 class="px-3 py-1.5 rounded-full border border-[#C07047] text-[#C07047] text-[11px] font-medium hover:bg-[#C07047] hover:text-white transition-colors">Hitung
                                 ulang</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Input Box -->
+                <!-- Input Box Preview (Membuka popup saat ditekan) -->
                 <div class="p-4 bg-white border-t border-[#E8D9CD] flex items-center justify-between gap-3">
-                    <input type="text" placeholder="Ketik pesan Anda..." disabled
-                        class="w-full text-xs text-gray-400 bg-transparent outline-none cursor-not-allowed">
-                    <button type="button"
-                        class="w-9 h-9 rounded-xl bg-[#C07047] text-white flex items-center justify-center shrink-0">
+                    <span class="w-full text-xs text-gray-400 select-none">Klik untuk mulai chat dengan Catera
+                        AI...</span>
+                    <span class="w-9 h-9 rounded-xl bg-[#C07047] text-white flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
+                    </span>
                 </div>
             </div>
 
         </div>
     </section>
 
-    <!-- FLOATING BUTTON (Tetap di Pojok Kanan Bawah Saat Di-scroll) -->
-    <a href="#"
+    <!-- POPUP CHAT CATERA AI -->
+    <div id="catera-popup" aria-hidden="true"
+        class="hidden fixed bottom-24 right-6 w-[380px] max-w-[calc(100vw-3rem)] bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#E8D9CD] text-[#2D1A10] z-50">
+        <!-- Header Popup -->
+        <div class="bg-[#FAF4EE] px-5 py-4 flex items-center justify-between border-b border-[#E8D9CD]">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#C07047] text-white flex items-center justify-center">
+                    <i class="fa-solid fa-sparkles text-sm"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-base text-[#3A1C0E]">Catera AI</h4>
+                    <div class="flex items-center gap-1.5 text-xs text-emerald-600 font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Siap membantu
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button type="button" onclick="resetPopupChat()"
+                    class="text-xs font-semibold text-[#7A6558] hover:text-[#3A1C0E] px-2.5 py-1 rounded-lg hover:bg-[#E8D9CD]/60 transition-colors">
+                    Reset
+                </button>
+                <button type="button" onclick="toggleCateraPopup(false)" aria-label="Tutup chat"
+                    class="w-8 h-8 rounded-lg text-[#7A6558] hover:text-[#3A1C0E] hover:bg-[#E8D9CD]/60 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Area Pesan Popup -->
+        <div id="msgs" class="p-4 bg-white flex flex-col gap-3 h-[340px] overflow-y-auto">
+            <div class="bg-[#FAF4EE] p-4 rounded-2xl rounded-tl-sm text-sm max-w-[88%] self-start leading-relaxed text-[#4A3A30]">
+                Halo! Saya siap membantu merencanakan katering Anda. Berapa jumlah tamunya dan berapa budget-nya?
+            </div>
+            <div id="chips" class="flex flex-wrap gap-2 self-start">
+                <button type="button" onclick="sendMessage('Rekomendasi menu untuk 80 tamu dengan budget Rp3 juta')"
+                    class="px-3.5 py-1.5 rounded-full border border-[#C07047] text-[#C07047] text-xs font-medium hover:bg-[#C07047] hover:text-white transition-colors">
+                    80 tamu, Rp3 juta
+                </button>
+                <button type="button" onclick="sendMessage('Bagaimana alur pemesanan dan pembayaran DP di CaterFlow?')"
+                    class="px-3.5 py-1.5 rounded-full border border-[#C07047] text-[#C07047] text-xs font-medium hover:bg-[#C07047] hover:text-white transition-colors">
+                    Cara pesan & DP
+                </button>
+            </div>
+        </div>
+
+        <!-- Form Input Popup -->
+        <form id="form" class="p-3.5 bg-white border-t border-[#E8D9CD] flex items-center gap-2.5">
+            <input type="text" id="inp" placeholder="Ketik pesan Anda..." autocomplete="off" required
+                class="w-full text-sm text-[#2D1A10] placeholder:text-gray-400 px-2.5 py-1.5 bg-transparent outline-none">
+            <button type="submit" id="send-btn"
+                class="w-10 h-10 rounded-xl bg-[#C07047] hover:bg-[#A85E38] text-white flex items-center justify-center shrink-0 transition-colors">
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- FLOATING BUTTON -->
+    <button type="button" onclick="toggleCateraPopup()" aria-label="Buka Catera AI"
         class="fixed bottom-6 right-6 w-14 h-14 bg-[#C07047] hover:bg-[#A85E38] text-white rounded-full flex items-center justify-center shadow-2xl transition-transform hover:scale-110 z-50 border-2 border-white">
         <i class="fa-regular fa-comment-dots text-2xl"></i>
-    </a>
+    </button>
 
     <!-- FOOTER -->
     <footer class="bg-brand-dark text-brand-creamDark py-12">
@@ -616,6 +574,164 @@
             <p>&copy; 2026 CaterFlow. All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+    const ENDPOINT_URL = "{{ route('chat.send') }}";
+
+    const popupEl = document.getElementById('catera-popup');
+    const msgs = document.getElementById('msgs');
+    const inp = document.getElementById('inp');
+    const form = document.getElementById('form');
+    const sendBtn = document.getElementById('send-btn');
+    const chips = document.getElementById('chips');
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+    const initialMsgsHtml = msgs ? msgs.innerHTML : '';
+    let isSending = false;
+
+    function toggleCateraPopup(forceState) {
+        if (!popupEl) return;
+
+        const shouldOpen = typeof forceState === 'boolean'
+            ? forceState
+            : popupEl.classList.contains('hidden');
+
+        popupEl.classList.toggle('hidden', !shouldOpen);
+        popupEl.setAttribute('aria-hidden', String(!shouldOpen));
+
+        if (shouldOpen) {
+            setTimeout(() => {
+                if (inp) inp.focus();
+            }, 150);
+        }
+    }
+
+    function openCateraPopup(initialPrompt = '') {
+        toggleCateraPopup(true);
+        if (initialPrompt) {
+            sendMessage(initialPrompt);
+        }
+    }
+
+    function resetPopupChat() {
+        if (!msgs) return;
+        msgs.innerHTML = initialMsgsHtml;
+        msgs.scrollTop = msgs.scrollHeight;
+        if (inp) inp.focus();
+    }
+
+   function formatAiText(text) {
+        const escaped = String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+
+        return escaped.replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-[#3A1C0E]">$1</strong>');
+    }
+
+    function addBubble(text, who) {
+        if (!msgs) return null;
+
+        const div = document.createElement('div');
+        if (who === 'me') {
+            div.className =
+                'bg-[#C07047] text-white p-4 rounded-2xl rounded-tr-sm text-sm max-w-[88%] self-end leading-relaxed shadow-sm whitespace-pre-line';
+            div.textContent = text;
+        } else {
+            div.className =
+                'bg-[#FAF4EE] p-4 rounded-2xl rounded-tl-sm text-sm max-w-[88%] self-start leading-relaxed text-[#4A3A30] whitespace-pre-line';
+            div.innerHTML = formatAiText(text);
+        }
+        msgs.appendChild(div);
+        msgs.scrollTop = msgs.scrollHeight;
+        return div;
+    }
+
+    function showTypingBubble() {
+        if (!msgs) return null;
+
+        const div = document.createElement('div');
+        div.className =
+            'bg-[#FAF4EE] p-4 rounded-2xl rounded-tl-sm text-sm max-w-[88%] self-start text-[#7A6558] italic';
+        div.textContent = 'Catera AI sedang mengetik...';
+        msgs.appendChild(div);
+        msgs.scrollTop = msgs.scrollHeight;
+        return div;
+    }
+
+    async function fetchAiReply(message) {
+        const headers = {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+        };
+        if (csrfToken) {
+            headers['X-CSRF-TOKEN'] = csrfToken;
+        }
+
+        const response = await fetch(ENDPOINT_URL, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ message }),
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(data.reply || data.message || `HTTP ${response.status}`);
+        }
+
+        return data.reply || 'Maaf, tidak ada balasan dari asisten AI.';
+    }
+
+    async function sendMessage(rawText) {
+        const text = (rawText || '').trim();
+        if (!text || isSending) return;
+
+        isSending = true;
+        if (inp) inp.disabled = true;
+        if (sendBtn) sendBtn.disabled = true;
+
+        addBubble(text, 'me');
+        if (inp) inp.value = '';
+
+        const currentChips = document.getElementById('chips');
+        if (currentChips) currentChips.style.display = 'none';
+
+        const typingBubble = showTypingBubble();
+
+        try {
+            const reply = await fetchAiReply(text);
+            if (typingBubble) typingBubble.remove();
+            addBubble(reply, 'ai');
+        } catch (err) {
+            if (typingBubble) typingBubble.remove();
+            addBubble(err.message || 'Maaf, koneksi ke asisten AI sedang bermasalah.', 'ai');
+            console.error('Catera AI error:', err);
+        } finally {
+            isSending = false;
+            if (inp) {
+                inp.disabled = false;
+                inp.focus();
+            }
+            if (sendBtn) sendBtn.disabled = false;
+        }
+    }
+
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            sendMessage(inp ? inp.value : '');
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && popupEl && !popupEl.classList.contains('hidden')) {
+            toggleCateraPopup(false);
+        }
+    });
+</script>
 
 </body>
 

@@ -11,7 +11,7 @@
             <h2 class="font-bold text-xs text-brand-brown">Daftar Pesanan</h2>
         </div>
         <div class="flex items-center gap-3">
-            <button
+            <button type="button"
                 class="w-9 h-9 rounded-full bg-white border border-brand-creamDark flex items-center justify-center text-brand-brown hover:bg-brand-cream transition-colors">
                 <i class="fa-regular fa-bell text-sm"></i>
             </button>
@@ -30,7 +30,8 @@
 
     <!-- NOTIFIKASI SUKSES -->
     @if(session('success'))
-    <div class="mb-6 px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+    <div
+        class="mb-6 px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
         {{ session('success') }}
     </div>
     @endif
@@ -53,31 +54,38 @@
             @method('PUT')
 
             <div class="md:col-span-3">
-                <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Status Pembayaran</label>
-                <select name="status" required
+                <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Status Pesanan</label>
+                <select id="edit-order-status" name="status" required onchange="toggleRejectionReasonField()"
                     class="w-full px-3 py-2 rounded-xl border border-brand-creamDark text-xs bg-white focus:outline-none focus:border-brand-terracota">
-                    <option value="Pending" @if($editOrder->status == 'Pending') selected @endif>Pending</option>
-                    <option value="DP" @if($editOrder->status == 'DP') selected @endif>DP</option>
-                    <option value="Lunas" @if($editOrder->status == 'Lunas') selected @endif>Lunas</option>
-                    <option value="Selesai" @if($editOrder->status == 'Selesai') selected @endif>Selesai</option>
+                    <option value="Pending" @if(old('status', $editOrder->status) == 'Pending') selected @endif>Pending
+                    </option>
+                    <option value="DP" @if(old('status', $editOrder->status) == 'DP') selected @endif>DP</option>
+                    <option value="Lunas" @if(old('status', $editOrder->status) == 'Lunas') selected @endif>Lunas
+                    </option>
+                    <option value="Selesai" @if(old('status', $editOrder->status) == 'Selesai') selected @endif>Selesai
+                    </option>
+                    <option value="Ditolak" @if(old('status', $editOrder->status) == 'Ditolak') selected @endif>Ditolak
+                    </option>
                 </select>
             </div>
 
-            <div class="md:col-span-3">
+            <div class="md:col-span-2">
                 <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Ongkir (Rp)</label>
-                <input type="number" name="shipping_cost" min="0" value="{{ $editOrder->shipping_cost }}"
+                <input type="number" name="shipping_cost" min="0"
+                    value="{{ old('shipping_cost', $editOrder->shipping_cost) }}"
                     class="w-full px-3.5 py-2 rounded-xl border border-brand-creamDark text-xs focus:outline-none focus:border-brand-terracota">
             </div>
 
-            <div class="md:col-span-2">
+            <div class="md:col-span-3">
                 <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Tanggal Acara</label>
-                <input type="date" name="event_date" required value="{{ $editOrder->event_date }}"
+                <input type="date" name="event_date" required value="{{ old('event_date', $editOrder->event_date) }}" readonly
                     class="w-full px-3.5 py-2 rounded-xl border border-brand-creamDark text-xs focus:outline-none focus:border-brand-terracota">
             </div>
 
             <div class="md:col-span-2">
                 <label class="block text-[11px] font-semibold text-brand-brown mb-1.5">Jam Acara</label>
-                <input type="text" name="event_time" required value="{{ $editOrder->event_time }}" placeholder="11:00 WIB"
+                <input type="text" name="event_time" required value="{{ old('event_time', $editOrder->event_time) }}" readonly
+                    placeholder="11:00 WIB"
                     class="w-full px-3.5 py-2 rounded-xl border border-brand-creamDark text-xs focus:outline-none focus:border-brand-terracota">
             </div>
 
@@ -87,35 +95,79 @@
                     Simpan Perubahan
                 </button>
             </div>
+
+            <!-- INPUT ALASAN DITOLAK (MUNCUL SAAT STATUS = DITOLAK) -->
+            <div id="rejection-reason-wrapper"
+                class="md:col-span-12 {{ old('status', $editOrder->status) == 'Ditolak' ? '' : 'hidden' }}">
+                <label class="block text-[11px] font-semibold text-rose-700 mb-1.5">Alasan Ditolak</label>
+                <input type="text" id="rejection-reason-input" name="rejection_reason"
+                    value="{{ old('rejection_reason', $editOrder->rejection_reason) }}"
+                    placeholder="Contoh: Pesanan tidak valid / bukti pembayaran tidak sesuai / kuota penuh"
+                    class="w-full px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50/40 text-xs focus:outline-none focus:border-rose-400">
+                @error('rejection_reason')
+                <p class="text-[11px] text-rose-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
         </form>
     </div>
+
+    <script>
+        function toggleRejectionReasonField() {
+            const statusSelect = document.getElementById('edit-order-status');
+            const wrapper = document.getElementById('rejection-reason-wrapper');
+            const input = document.getElementById('rejection-reason-input');
+            if (!statusSelect || !wrapper) return;
+
+            if (statusSelect.value === 'Ditolak') {
+                wrapper.classList.remove('hidden');
+                if (input) input.required = true;
+            } else {
+                wrapper.classList.add('hidden');
+                if (input) input.required = false;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', toggleRejectionReasonField);
+
+    </script>
     @endif
 
     <!-- FILTER TAB STATUS -->
     <div class="flex flex-wrap items-center gap-2 mb-6">
         <a href="{{ route('admin.orders') }}"
             class="px-4 py-1.5 rounded-full text-xs flex items-center gap-2 transition-colors @if($status == '') bg-brand-brown text-white font-semibold shadow-sm @else bg-white border border-brand-creamDark text-brand-dark font-medium hover:bg-brand-cream @endif">
-            Semua <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold @if($status == '') bg-white text-brand-brown @else bg-brand-cream text-brand-muted @endif">{{ $countAll }}</span>
+            Semua <span
+                class="px-1.5 py-0.2 rounded-full text-[10px] font-bold @if($status == '') bg-white text-brand-brown @else bg-brand-cream text-brand-muted @endif">{{ $countAll }}</span>
         </a>
 
         <a href="{{ route('admin.orders', ['status' => 'Pending']) }}"
             class="px-4 py-1.5 rounded-full text-xs flex items-center gap-1.5 transition-colors @if($status == 'Pending') bg-brand-brown text-white font-semibold shadow-sm @else bg-white border border-brand-creamDark text-brand-dark font-medium hover:bg-brand-cream @endif">
-            Pending <span class="px-1.5 py-0.2 rounded-full text-[10px] @if($status == 'Pending') bg-white text-brand-brown font-bold @else bg-brand-cream text-brand-muted @endif">{{ $countPending }}</span>
+            Pending <span
+                class="px-1.5 py-0.2 rounded-full text-[10px] @if($status == 'Pending') bg-white text-brand-brown font-bold @else bg-brand-cream text-brand-muted @endif">{{ $countPending }}</span>
         </a>
 
         <a href="{{ route('admin.orders', ['status' => 'DP']) }}"
             class="px-4 py-1.5 rounded-full text-xs flex items-center gap-1.5 transition-colors @if($status == 'DP') bg-brand-brown text-white font-semibold shadow-sm @else bg-white border border-brand-creamDark text-brand-dark font-medium hover:bg-brand-cream @endif">
-            DP <span class="px-1.5 py-0.2 rounded-full text-[10px] @if($status == 'DP') bg-white text-brand-brown font-bold @else bg-brand-cream text-brand-muted @endif">{{ $countDp }}</span>
+            DP <span
+                class="px-1.5 py-0.2 rounded-full text-[10px] @if($status == 'DP') bg-white text-brand-brown font-bold @else bg-brand-cream text-brand-muted @endif">{{ $countDp }}</span>
         </a>
 
         <a href="{{ route('admin.orders', ['status' => 'Lunas']) }}"
             class="px-4 py-1.5 rounded-full text-xs flex items-center gap-1.5 transition-colors @if($status == 'Lunas') bg-brand-brown text-white font-semibold shadow-sm @else bg-white border border-brand-creamDark text-brand-dark font-medium hover:bg-brand-cream @endif">
-            Lunas <span class="px-1.5 py-0.2 rounded-full text-[10px] @if($status == 'Lunas') bg-white text-brand-brown font-bold @else bg-brand-cream text-brand-muted @endif">{{ $countLunas }}</span>
+            Lunas <span
+                class="px-1.5 py-0.2 rounded-full text-[10px] @if($status == 'Lunas') bg-white text-brand-brown font-bold @else bg-brand-cream text-brand-muted @endif">{{ $countLunas }}</span>
         </a>
 
         <a href="{{ route('admin.orders', ['status' => 'Selesai']) }}"
             class="px-4 py-1.5 rounded-full text-xs flex items-center gap-1.5 transition-colors @if($status == 'Selesai') bg-brand-brown text-white font-semibold shadow-sm @else bg-white border border-brand-creamDark text-brand-dark font-medium hover:bg-brand-cream @endif">
-            Selesai <span class="px-1.5 py-0.2 rounded-full text-[10px] @if($status == 'Selesai') bg-white text-brand-brown font-bold @else bg-brand-cream text-brand-muted @endif">{{ $countSelesai }}</span>
+            Selesai <span
+                class="px-1.5 py-0.2 rounded-full text-[10px] @if($status == 'Selesai') bg-white text-brand-brown font-bold @else bg-brand-cream text-brand-muted @endif">{{ $countSelesai }}</span>
+        </a>
+
+        <a href="{{ route('admin.orders', ['status' => 'Ditolak']) }}"
+            class="px-4 py-1.5 rounded-full text-xs flex items-center gap-1.5 transition-colors @if($status == 'Ditolak') bg-brand-brown text-white font-semibold shadow-sm @else bg-white border border-brand-creamDark text-brand-dark font-medium hover:bg-brand-cream @endif">
+            Ditolak <span
+                class="px-1.5 py-0.2 rounded-full text-[10px] @if($status == 'Ditolak') bg-white text-brand-brown font-bold @else bg-brand-cream text-brand-muted @endif">{{ $countDitolak ?? 0 }}</span>
         </a>
     </div>
 
@@ -145,34 +197,49 @@
                             <div class="text-[10px] text-brand-muted">{{ $order->address }}</div>
                         </td>
                         <td class="py-4 px-6">
-                            <div class="font-medium text-brand-brown">{{ \Carbon\Carbon::parse($order->event_date)->format('d M Y') }}</div>
+                            <div class="font-medium text-brand-brown">
+                                {{ \Carbon\Carbon::parse($order->event_date)->format('d M Y') }}</div>
                             <div class="text-[10px] text-brand-muted">{{ $order->event_time }}</div>
                         </td>
                         <td class="py-4 px-6">
-                            <div class="font-bold text-brand-brown">Rp{{ number_format($order->total_price, 0, ',', '.') }}</div>
+                            <div class="font-bold text-brand-brown">
+                                Rp{{ number_format($order->total_price, 0, ',', '.') }}</div>
                             @if($order->shipping_cost > 0)
-                            <div class="text-[9px] text-brand-muted">+ ongkir Rp{{ number_format($order->shipping_cost, 0, ',', '.') }}</div>
+                            <div class="text-[9px] text-brand-muted">+ ongkir
+                                Rp{{ number_format($order->shipping_cost, 0, ',', '.') }}</div>
                             @endif
                         </td>
                         <td class="py-4 px-6">
                             @if($order->status == 'Pending')
-                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#FDF3E7] text-[#D9822B]">Pending</span>
+                            <span
+                                class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#FDF3E7] text-[#D9822B]">Pending</span>
                             @elseif($order->status == 'DP')
-                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#EBF3FA] text-[#2980B9]">DP</span>
+                            <span
+                                class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#EBF3FA] text-[#2980B9]">DP</span>
                             @elseif($order->status == 'Lunas')
-                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#EAFAF1] text-[#27AE60]">Lunas</span>
+                            <span
+                                class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#EAFAF1] text-[#27AE60]">Lunas</span>
+                            @elseif($order->status == 'Ditolak')
+                            <span
+                                class="px-3 py-1 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700">Ditolak</span>
+                            @if($order->rejection_reason)
+                            <div class="text-[10px] text-rose-600 mt-1 max-w-[200px]">
+                                Alasan: {{ $order->rejection_reason }}
+                            </div>
+                            @endif
                             @else
-                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-200 text-gray-700">Selesai</span>
+                            <span
+                                class="px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-200 text-gray-700">Selesai</span>
                             @endif
                         </td>
                         <td class="py-4 px-6">
                             @if($order->payment_proof)
-                                <a href="{{ asset($order->payment_proof) }}" target="_blank"
-                                    class="inline-flex items-center gap-1.5 text-brand-terracota hover:underline text-[11px]">
-                                    <i class="fa-solid fa-download text-[10px]"></i> {{ basename($order->payment_proof) }}
-                                </a>
+                            <a href="{{ asset($order->payment_proof) }}" target="_blank"
+                                class="inline-flex items-center gap-1.5 text-brand-terracota hover:underline text-[11px]">
+                                <i class="fa-solid fa-download text-[10px]"></i> {{ basename($order->payment_proof) }}
+                            </a>
                             @else
-                                <span class="text-[11px] text-brand-muted italic">Belum diunggah</span>
+                            <span class="text-[11px] text-brand-muted italic">Belum diunggah</span>
                             @endif
                         </td>
                         <td class="py-4 px-6 text-center">

@@ -1,24 +1,86 @@
 let activeCategory = 'all';
+let maxPriceFilter = null; // null berarti kalkulator belum dipakai -> tampilkan semua menu
 let toastTimeout;
 
+document.addEventListener('DOMContentLoaded', () => {
+    resetCalculator();
+});
+
 function calculateBudgetFromSlider() {
-    const maxPrice = parseInt(document.getElementById('price-range').value);
-    document.getElementById('range-max-label').innerText = 'Maks. Rp' + maxPrice.toLocaleString('id-ID');
-    filterMenuCards(activeCategory, maxPrice);
+    const slider = document.getElementById('price-range');
+    const val = parseInt(slider.value, 10) || 0;
+
+    if (val <= 0) {
+        maxPriceFilter = null;
+        document.getElementById('range-max-label').innerText = 'Semua Harga';
+        document.getElementById('max-per-portion').innerText = 'Rp0';
+    } else {
+        maxPriceFilter = val;
+        document.getElementById('range-max-label').innerText = 'Maks. Rp' + val.toLocaleString('id-ID');
+        document.getElementById('max-per-portion').innerText = 'Rp' + val.toLocaleString('id-ID');
+    }
+
+    filterMenuCards(activeCategory, maxPriceFilter);
 }
 
 function calculateBudget() {
-    const budget = parseInt(document.getElementById('input-budget').value) || 0;
-    const portion = parseInt(document.getElementById('input-portion').value) || 1;
-    const maxPerPortion = Math.floor(budget / portion);
+    const budgetEl = document.getElementById('input-budget');
+    const portionEl = document.getElementById('input-portion');
+    const slider = document.getElementById('price-range');
 
+    const budget = Math.max(0, parseInt(budgetEl.value, 10) || 0);
+    const portion = Math.max(0, parseInt(portionEl.value, 10) || 0);
+
+    // Jika keduanya masih 0, anggap kalkulator belum dipakai -> tampilkan semua menu
+    if (budget === 0 && portion === 0) {
+        maxPriceFilter = null;
+        slider.value = 0;
+        document.getElementById('max-per-portion').innerText = 'Rp0';
+        document.getElementById('range-max-label').innerText = 'Semua Harga';
+        filterMenuCards(activeCategory, null);
+        return;
+    }
+
+    let maxPerPortion = 0;
+    if (budget > 0 && portion > 0) {
+        maxPerPortion = Math.floor(budget / portion);
+    } else if (budget > 0 && portion === 0) {
+        // Kalau baru isi budget saja, pakai nilai budget sebagai batas maksimal per porsi sementara
+        maxPerPortion = budget;
+    } else {
+        // Kalau baru isi porsi saja, kalkulator belum membatasi harga
+        maxPriceFilter = null;
+        slider.value = 0;
+        document.getElementById('max-per-portion').innerText = 'Rp0';
+        document.getElementById('range-max-label').innerText = 'Semua Harga';
+        filterMenuCards(activeCategory, null);
+        return;
+    }
+
+    maxPriceFilter = maxPerPortion;
     document.getElementById('max-per-portion').innerText = 'Rp' + maxPerPortion.toLocaleString('id-ID');
 
-    const slider = document.getElementById('price-range');
-    slider.value = Math.min(100000, Math.max(10000, maxPerPortion));
+    const clampedSlider = Math.min(100000, Math.max(0, maxPerPortion));
+    slider.value = clampedSlider;
     document.getElementById('range-max-label').innerText = 'Maks. Rp' + maxPerPortion.toLocaleString('id-ID');
 
-    filterMenuCards(activeCategory, maxPerPortion);
+    filterMenuCards(activeCategory, maxPriceFilter);
+}
+
+function resetCalculator() {
+    const budgetEl = document.getElementById('input-budget');
+    const portionEl = document.getElementById('input-portion');
+    const slider = document.getElementById('price-range');
+
+    if (budgetEl) budgetEl.value = 0;
+    if (portionEl) portionEl.value = 0;
+    if (slider) slider.value = 0;
+
+    maxPriceFilter = null;
+    document.getElementById('max-per-portion').innerText = 'Rp0';
+    document.getElementById('range-max-label').innerText = 'Semua Harga';
+
+    filterMenuCards(activeCategory, null);
 }
 
 function filterCategory(category, btnElement) {
@@ -27,19 +89,20 @@ function filterCategory(category, btnElement) {
     document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.className = "filter-btn px-5 py-2 rounded-full bg-white border border-brand-creamDark text-brand-dark hover:bg-brand-cream transition-all text-xs font-medium";
     });
-    btnElement.className = "filter-btn px-5 py-2 rounded-full bg-brand-brown text-white text-xs font-semibold shadow-sm transition-all";
+    if (btnElement) {
+        btnElement.className = "filter-btn px-5 py-2 rounded-full bg-brand-brown text-white text-xs font-semibold shadow-sm transition-all";
+    }
 
-    const currentMaxPrice = parseInt(document.getElementById('price-range').value);
-    filterMenuCards(activeCategory, currentMaxPrice);
+    filterMenuCards(activeCategory, maxPriceFilter);
 }
 
 function filterMenuCards(category, maxPrice) {
     document.querySelectorAll('.menu-card').forEach(card => {
         const cardCat = card.dataset.category;
-        const cardPrice = parseInt(card.dataset.price);
+        const cardPrice = parseInt(card.dataset.price, 10) || 0;
 
         const matchCategory = (category === 'all' || cardCat === category);
-        const matchPrice = (cardPrice <= maxPrice);
+        const matchPrice = (maxPrice === null) ? true : (cardPrice <= maxPrice);
 
         card.style.display = (matchCategory && matchPrice) ? 'flex' : 'none';
     });
