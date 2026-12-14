@@ -20,7 +20,7 @@ class UserMiddleware
             if (Auth::user()->role == 'user') {
                 return $next($request);
             } else {
-               abort(403, 'Akses dibatasi. Halaman ini hanya untuk Warga.');
+               abort(403, 'Akses dibatasi. Halaman ini hanya untuk User.');
             }
         } else {
             return redirect('/login');
